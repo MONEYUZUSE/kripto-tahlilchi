@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Крипто таҳлилчи</title>
+<meta name="claude:search" content="Crypto analysis robot for ten coins: live Crypto.com prices, a clear rule-based buy zone with stop and targets, technical, fundamental and market factor scores, news headlines, dated price forecasts for a week, one, two and three months and a year in plain language, backtests, a risk calculator and an AI chat. Uzbek, Russian and English. Dark 3D design with a spinning coin and raised panels; installable as a desktop app with a tray price and alerts.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060a1c;--bg2:#0b1230;--slab:#111a40;--slab2:#0c1434;--edge:#050916;--line:#233064;--ink:#eef1ff;--mut:#98a2c8;--co:#4d74ff;--co2:#8aa4ff;--up:#2fd08a;--dn:#ff5d6c;--mid:#f5b942}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(1200px 600px at 70% -10%,#16245c 0,transparent 60%),var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+.num{font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--co2);outline-offset:2px}
+.up{color:var(--up)}.dn{color:var(--dn)}.mid{color:var(--mid)}
+.slab{background:linear-gradient(165deg,rgba(17,26,64,.84),rgba(12,20,52,.84));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 7px 0 -1px var(--edge),0 22px 40px -14px rgba(0,0,0,.75)}
+section{padding:40px 0}
+.lead{color:var(--mut);margin:0 0 20px;max-width:70ch}
+a{color:var(--co2)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>.pub .fab,.pub #hai,.pub #askbtn,.pub #inst,.pub #drawer,.pub #scrim{display:none!important}</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line);background:rgba(6,10,28,.7)}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding:14px 0}
+.bar h1{font-size:22px}.bar small{display:block;font:500 13px Inter,sans-serif;color:var(--mut)}
+.langs{display:flex;gap:4px;background:var(--bg2);border:1px solid var(--line);padding:4px;border-radius:12px}
+.langs button{border:0;background:none;padding:8px 12px;min-height:40px;border-radius:8px;font-weight:600;color:var(--mut)}
+.langs button[aria-pressed=true]{background:var(--co);color:#fff;box-shadow:0 3px 0 #2443b8}
+.inst{border:1px solid var(--line);background:var(--bg2);color:var(--ink);border-radius:12px;padding:8px 14px;min-height:44px;font-weight:600;box-shadow:0 3px 0 var(--edge)}
+.hact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+@media(max-width:600px){.hact{width:100%}.hact .langs{margin-left:auto}.inst,.hai{font-size:14px;padding:6px 12px;min-height:42px}}
+.hai{border:0;background:var(--co);color:#fff;border-radius:12px;padding:8px 14px;min-height:44px;font-weight:700;box-shadow:0 3px 0 #2443b8}
+@media(min-width:900px){header{position:sticky;top:0;z-index:30;backdrop-filter:blur(10px)}}
+@media(max-width:899px){html{scroll-padding-top:10px}}
+.snav{display:flex;gap:6px;overflow-x:auto;padding:0 0 12px}
+.snav button{flex:none;border:0;background:none;color:var(--mut);font-weight:600;font-size:14px;padding:6px 10px;min-height:36px;border-radius:8px}
+.snav button:hover,.snav button:focus-visible{color:var(--ink);background:var(--bg2)}
+html{scroll-padding-top:150px}
+.coins{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px}
+.coins button{flex:none;display:grid;gap:0;text-align:start;border:1px solid var(--line);background:var(--bg2);border-radius:12px;padding:7px 14px;min-height:46px;font-weight:700;box-shadow:0 4px 0 var(--edge)}
+.coins button small{font:600 12px Inter,sans-serif}
+.coins button[aria-pressed=true]{background:var(--co);border-color:var(--co);box-shadow:0 4px 0 #2443b8}
+.coins button[aria-pressed=true] small{color:#fff}
+</style>
+<header><div class="wrap">
+  <div class="bar">
+    <h1 id="t-title">Крипто таҳлилчи<small id="t-sub"></small></h1>
+    <div class="hact"><button class="inst" id="inst" hidden></button><button class="hai" id="hai">🤖 <span id="t-hai"></span></button><div class="langs" role="group" aria-label="Language"><button data-l="uz" aria-pressed="true">ЎЗ</button><button data-l="ru" aria-pressed="false">RU</button><button data-l="en" aria-pressed="false">EN</button></div></div>
+  </div>
+  <div class="coins" id="coins" role="group" aria-label="Coins"></div>
+  <nav class="snav" id="snav" aria-label="Sections"></nav>
+</div></header>
+
+<style>
+#status{display:none;margin:16px 0 0;padding:14px 16px;border-radius:12px;background:#2a1730;border:1px solid #5a2741}
+.hero{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:24px;padding:28px 0 8px;align-items:stretch}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.who{padding:22px;display:grid;gap:14px;align-content:start}
+.scene{perspective:700px;height:132px;display:grid;place-items:center}
+.coin3d{width:120px;height:120px;position:relative;transform-style:preserve-3d;animation:spin 4.5s ease-in-out infinite alternate}
+.coin3d div{position:absolute;inset:0;border-radius:50%}
+.coin3d .f,.coin3d .b{display:grid;place-items:center;font:700 28px "Space Grotesk",sans-serif;color:#fff;background:radial-gradient(circle at 32% 28%,#c3d1ff 0,#5b80ff 32%,#2443b8 70%,#16297a 100%);box-shadow:inset 0 0 0 6px rgba(255,255,255,.18),inset 0 0 0 11px rgba(0,0,0,.12);backface-visibility:hidden}
+.coin3d .f{transform:translateZ(7px)}.coin3d .b{transform:rotateY(180deg) translateZ(7px)}
+.coin3d .e{background:#1c3290}
+@keyframes spin{from{transform:rotateX(14deg) rotateY(-38deg)}to{transform:rotateX(14deg) rotateY(38deg)}}
+.px{font:700 clamp(34px,5vw,46px)/1 "Space Grotesk",sans-serif;letter-spacing:-.02em}
+.chg{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:14px;color:var(--mut)}
+.chg b{font-weight:700}
+.wst{display:grid;gap:6px;font-size:14px;padding-top:12px;border-top:1px solid var(--line)}
+.wst div{display:flex;justify-content:space-between;gap:8px}.wst span{color:var(--mut)}
+.ask{border:1px solid rgba(77,116,255,.5);background:rgba(77,116,255,.14);color:var(--ink);border-radius:12px;min-height:46px;font-weight:600;text-align:start;padding:8px 14px}
+.upd{font-size:13px;color:var(--mut);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.live{white-space:nowrap}
+.upd button{border:1px solid var(--line);background:var(--bg2);border-radius:10px;min-height:38px;padding:0 12px}
+.live{display:inline-flex;align-items:center;gap:7px;font-weight:700;font-size:13px;color:var(--up);padding:4px 10px;border-radius:999px;background:rgba(47,208,138,.12);border:1px solid rgba(47,208,138,.35)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--up);box-shadow:0 0 0 0 rgba(47,208,138,.7);animation:pulse 1.6s infinite}
+.live.off{color:var(--mut);background:var(--bg2);border-color:var(--line)}.live.off i{background:var(--mut);animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(47,208,138,0)}100%{box-shadow:0 0 0 0 rgba(47,208,138,0)}}
+.px{transition:color .6s}.px.fu{color:var(--up)}.px.fd{color:var(--dn)}
+.sig{padding:24px;display:grid;gap:16px;transform-style:preserve-3d;transition:transform .25s ease-out;position:relative;overflow:hidden}
+.sig::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--sc,var(--mid))}
+.badge{display:inline-flex;align-items:center;gap:8px;width:max-content;max-width:100%;padding:7px 14px;border-radius:999px;font-weight:700;font-size:14px;background:color-mix(in srgb,var(--sc,var(--mid)) 18%,transparent);color:var(--sc,var(--mid));border:1px solid color-mix(in srgb,var(--sc,var(--mid)) 45%,transparent)}
+.sig h2{font-size:clamp(24px,3.2vw,34px)}
+.sig .why{margin:0;color:var(--mut);max-width:70ch}
+.zone{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px}
+.zone .main{grid-column:span 2}@media(max-width:420px){.zone .main{grid-column:auto}}
+.zone div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;box-shadow:0 4px 0 var(--edge)}
+.zone span{display:block;font-size:13px;color:var(--mut)}
+.zone b{font:700 20px "Space Grotesk",sans-serif}
+.zone .main{border-color:color-mix(in srgb,var(--up) 50%,var(--line))}
+.conds{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.conds li{font-size:14px;padding:6px 12px;border-radius:10px;background:var(--bg2);border:1px solid var(--line)}
+.conds li.ok{border-color:color-mix(in srgb,var(--up) 45%,var(--line))}
+.alt{font-size:14px;color:var(--mut)}
+</style>
+<div class="wrap">
+  <div id="status" role="status"></div>
+  <div class="hero" id="sec-signal">
+    <div class="slab who">
+      <div class="scene"><div class="coin3d" id="coin3d"></div></div>
+      <div><div id="t-now" style="color:var(--mut);font-size:14px"></div><div class="px num" id="price">—</div></div>
+      <div class="chg num" id="chg"></div>
+      <div class="wst num" id="wst"></div>
+      <button class="ask" id="askbtn">🤖 <span id="t-ask"></span></button>
+      <div class="upd"><span class="live off" id="live"><i></i><span id="livet"></span></span><span id="upd"></span><button id="refresh" aria-label="Refresh">↻</button></div>
+    </div>
+    <div class="slab sig" id="sig">
+      <span class="badge" id="badge">…</span>
+      <h2 id="stitle"></h2>
+      <p class="why" id="swhy"></p>
+      <div class="zone num" id="zone"></div>
+      <ul class="conds" id="conds"></ul>
+      <div class="alt" id="alt"></div>
+    </div>
+  </div>
+</div>
+
+<style>
+.fut{padding:22px;display:grid;gap:18px;margin-top:20px}
+.fut h2{margin:0}
+.fq{display:flex;flex-wrap:wrap;gap:6px}
+.fq button{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:8px 12px;min-height:42px;font-weight:600;box-shadow:0 3px 0 var(--edge)}
+.fq button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff;box-shadow:0 3px 0 #2443b8}
+.fsl{display:grid;gap:6px}
+.fsl input{width:100%;accent-color:#4d74ff;height:28px}
+.fsl .lb{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.fres{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px;align-items:stretch}
+@media(max-width:760px){.fres{grid-template-columns:minmax(0,1fr)}}
+.fcall{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 0 var(--edge)}
+.fcall .dt{color:var(--mut);font-size:14px}
+.fcall .px2{font:700 clamp(30px,4.5vw,44px)/1.05 "Space Grotesk",sans-serif;margin:6px 0}
+.fcall .cl{font:700 18px "Space Grotesk",sans-serif}
+.fcall p{margin:8px 0 0}
+.fnums{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.fnums div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.fnums span{display:block;font-size:13px;color:var(--mut)}
+.fnums b{font:700 18px "Space Grotesk",sans-serif}
+.months{display:grid;gap:6px}
+.months .r{display:grid;grid-template-columns:minmax(0,110px) minmax(0,1fr) minmax(0,190px);gap:10px;align-items:center;font-size:14px}
+@media(max-width:600px){.months .r{grid-template-columns:minmax(0,80px) minmax(0,1fr) minmax(0,92px)}.months .r small{display:none}}
+.months .tr{position:relative;height:20px;background:var(--bg);border-radius:6px;border:1px solid var(--line)}
+.months .tr i{position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--mut)}
+.months .tr b{position:absolute;top:2px;bottom:2px;border-radius:4px}
+.months small{color:var(--mut)}
+</style>
+<div class="wrap">
+  <div class="slab fut" id="sec-future">
+    <div><h2 id="t-fut"></h2><p class="lead" id="t-futl" style="margin:6px 0 0"></p></div>
+    <div class="fq" id="fq" role="group"></div>
+    <div class="fsl"><input type="range" id="fday" min="1" max="730" value="30" aria-label="Days ahead"><div class="lb"><span id="fmin"></span><span id="fmax"></span></div></div>
+    <div class="fres"><div class="fcall" id="fcall"></div><div class="fnums num" id="fnums"></div></div>
+    <h3 id="t-mon" style="font-size:18px"></h3>
+    <div class="months num" id="months"></div>
+  </div>
+</div>
+
+<style>
+.livebox{padding:18px;display:grid;gap:12px;margin-top:20px}
+.lhead{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+.lhead h3{font-size:20px}
+.ltf{display:flex;gap:6px}
+.ltf button{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:6px 12px;min-height:40px;font-weight:600;box-shadow:0 3px 0 var(--edge)}
+.ltf button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff;box-shadow:0 3px 0 #2443b8}
+.ldir{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline}
+.ldir b{font:700 22px "Space Grotesk",sans-serif}
+.ldir span{color:var(--mut);font-size:14px}
+#livechart{width:100%;height:260px;display:block}
+</style>
+<div class="wrap">
+  <div class="slab livebox" id="sec-live">
+    <div class="lhead"><h3 id="t-lch"></h3><div class="ltf" id="ltf" role="group"></div></div>
+    <div class="ldir" id="ldir"></div>
+    <svg id="livechart" role="img" aria-label="Live price chart"></svg>
+  </div>
+</div>
+
+<style>
+.chartbox{padding:18px;display:grid;gap:12px;margin-top:20px}
+.hz{display:flex;gap:6px;flex-wrap:wrap}
+.hz button{border:1px solid var(--line);background:var(--bg2);border-radius:10px;padding:8px 14px;min-height:42px;font-weight:600;box-shadow:0 3px 0 var(--edge)}
+.hz button[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff;box-shadow:0 3px 0 #2443b8}
+#chart{width:100%;height:380px;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut)}
+.legend span::before{content:"";display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+</style>
+<div class="wrap">
+  <div class="slab chartbox" id="sec-chart">
+    <div class="hz" id="hz" role="group"></div>
+    <svg id="chart" role="img" aria-label="Price chart"></svg>
+    <div class="legend" id="legend"></div>
+  </div>
+</div>
+
+<style>
+.story{display:grid;gap:14px}
+.st{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,260px);gap:18px;align-items:center;padding:18px 20px}
+@media(max-width:900px){.st{grid-template-columns:minmax(0,1fr)}}
+.st h3{font-size:20px}.st .dates{color:var(--mut);font-size:14px;margin-top:4px}
+.st p{margin:0;font-size:16px}
+.st .lean{display:inline-block;margin-top:8px;font-weight:700}
+.rng{display:grid;gap:6px;font-size:13px;color:var(--mut)}
+.rng .tr{position:relative;height:14px;border-radius:7px;background:var(--bg2);border:1px solid var(--line)}
+.rng .tr b{position:absolute;top:2px;bottom:2px;border-radius:5px;background:color-mix(in srgb,var(--co) 45%,transparent)}
+.rng .tr i{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--ink)}
+.rng .tr em{position:absolute;top:-3px;bottom:-3px;width:3px;border-radius:2px;background:var(--mid)}
+.rng .lb{display:flex;justify-content:space-between}
+.calib{font-size:14px;color:var(--mut);margin-top:16px;padding:14px 16px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+</style>
+<section id="forecast"><div class="wrap">
+  <h2 id="t-fct"></h2>
+  <p class="lead" id="t-fcl"></p>
+  <div class="story" id="story"></div>
+  <div class="calib" id="calib"></div>
+</div></section>
+
+<style>
+.fx{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.fbox{padding:20px;display:grid;gap:12px;align-content:start}
+.fhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.fhead h3{font-size:19px}
+.fhead b{font:700 26px "Space Grotesk",sans-serif}
+.meter{position:relative;height:16px;border-radius:8px;background:linear-gradient(90deg,var(--dn),var(--mid) 50%,var(--up));box-shadow:inset 0 2px 3px rgba(0,0,0,.4),0 3px 0 var(--edge)}
+.meter i{position:absolute;top:-6px;width:8px;height:28px;margin-left:-4px;border-radius:4px;background:#fff;box-shadow:0 3px 0 #8b93b8}
+.frow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px;padding:9px 0;border-top:1px solid var(--line)}
+.frow small{grid-column:1/-1;color:var(--mut)}
+.total{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,360px);gap:20px;align-items:center;padding:22px;margin-bottom:16px}
+@media(max-width:900px){.total{grid-template-columns:auto minmax(0,1fr)}.total .tw{grid-column:1/-1}}
+@media(max-width:600px){.total{grid-template-columns:minmax(0,1fr)}}
+.tw{position:relative;height:210px;display:none}
+.gl3d .tw{display:block}
+.tw div{position:absolute;inset:auto 0 0 0;display:grid;grid-template-columns:repeat(4,1fr);text-align:center;font-size:12px;color:var(--mut)}
+.tw span i{font-style:normal}
+.tw span b{display:block;font:700 15px 'Space Grotesk',sans-serif}
+.total svg{width:190px;height:110px}
+.news{display:grid;gap:8px;margin-top:16px}
+.news a{display:block;padding:12px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.news a span{display:block;font-size:13px;color:var(--mut);margin-top:2px}
+</style>
+<section id="factors"><div class="wrap">
+  <h2 id="t-fac"></h2>
+  <p class="lead" id="t-facl"></p>
+  <div class="slab total"><svg id="gauge" viewBox="0 0 190 110" aria-hidden="true"></svg><div><h3 id="ttitle" style="font-size:22px"></h3><p id="ttext" style="margin:8px 0 0;color:var(--mut)"></p></div><div class="tw" id="towers"><div><span><b></b><i id="tw1"></i></span><span><b></b><i id="tw2"></i></span><span><b></b><i id="tw3"></i></span><span><b></b><i id="tw4"></i></span></div></div></div>
+  <div class="fx" id="fx"></div>
+  <style>
+  .concl{margin-top:16px;padding:22px;display:grid;gap:14px;border-left:6px solid var(--cc,var(--mid))}
+  .concl h3{font-size:clamp(20px,2.6vw,26px);color:var(--cc,var(--mid))}
+  .concl ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+  .concl li{padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);font-size:15px}
+  .concl h4{margin:0;font:600 15px Inter,sans-serif;color:var(--mut)}
+  .concl .watch{padding:12px 14px;border-radius:12px;background:rgba(77,116,255,.12);border:1px solid rgba(77,116,255,.35)}
+  </style>
+  <div class="slab concl" id="concl"></div>
+  <h3 id="t-news" style="margin-top:28px;font-size:20px"></h3>
+  <p id="t-newsl" style="color:var(--mut);font-size:14px;margin:4px 0 0"></p>
+  <div class="news" id="news"></div>
+</div></section>
+
+<style>
+.ind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px}
+.ic{padding:16px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:baseline}
+.ic h3{font:600 15px Inter,sans-serif}.ic .val{font:700 20px "Space Grotesk",sans-serif}
+.ic p{grid-column:1/-1;margin:4px 0 0;font-size:14px;color:var(--mut)}
+.ladder{margin-top:22px;display:grid;gap:8px;max-width:680px}
+.ladder div{display:grid;grid-template-columns:minmax(0,170px) 1fr auto;gap:10px;align-items:center;font-size:14px;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.ladder .now{background:var(--co);border-color:var(--co);font-weight:700;box-shadow:0 4px 0 #2443b8}
+.ladder span:last-child{color:var(--mut)}.ladder .now span:last-child{color:#fff}
+</style>
+<section id="ta"><div class="wrap">
+  <h2 id="t-ta"></h2>
+  <p class="lead" id="t-tal"></p>
+  <div class="ind" id="ind"></div>
+  <h3 id="t-lv" style="margin-top:30px;font-size:20px"></h3>
+  <div class="ladder num" id="ladder"></div>
+</div></section>
+
+<style>
+.bt{display:grid;gap:10px;max-width:820px;padding:20px}
+.bt .row{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) 78px;gap:12px;align-items:center;font-size:14px}
+.bt .track{position:relative;height:24px;background:var(--bg2);border-radius:8px;border:1px solid var(--line)}
+.bt .track b{position:absolute;top:2px;bottom:2px;border-radius:6px}
+.bt .track i{position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--mut)}
+.bt small{grid-column:1/-1;color:var(--mut);margin:-4px 0 6px}
+@media(max-width:600px){.bt .row{grid-template-columns:minmax(0,1fr) 74px}.bt .track{grid-column:1/-1;grid-row:2}}
+</style>
+<section id="backtest"><div class="wrap">
+  <h2 id="t-bt"></h2>
+  <p class="lead" id="t-btl"></p>
+  <div class="slab bt num" id="bt"></div>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;max-width:1000px;padding:20px}
+@media(max-width:760px){.risk{grid-template-columns:minmax(0,1fr)}}
+.risk form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.risk label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
+.risk input{font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);min-height:44px;color:var(--ink)}
+.rout{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:8px;align-content:start}
+.rout div{display:flex;justify-content:space-between;gap:10px}
+.rout b{font-family:"Space Grotesk",sans-serif}
+</style>
+<section id="risk"><div class="wrap">
+  <h2 id="t-rk"></h2>
+  <p class="lead" id="t-rkl"></p>
+  <div class="slab risk">
+    <form id="rform" novalidate>
+      <label><span id="t-r1"></span><input id="rdep" type="number" inputmode="decimal" value="1000" min="0"></label>
+      <label><span id="t-r2"></span><input id="rpct" type="number" inputmode="decimal" value="1" min="0" step="0.1"></label>
+      <label><span id="t-r3"></span><input id="rent" type="number" inputmode="decimal" step="any"></label>
+      <label><span id="t-r4"></span><input id="rstop" type="number" inputmode="decimal" step="any"></label>
+    </form>
+    <div class="rout num" id="rout"></div>
+  </div>
+</div></section>
+
+<style>
+.fab{position:fixed;right:18px;bottom:84px;z-index:40;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:14px 20px;min-height:54px;background:var(--co);color:#fff;font:700 16px "Space Grotesk",sans-serif;box-shadow:0 6px 0 #2443b8,0 18px 30px -8px rgba(0,0,0,.7)}
+.fab:active{transform:translateY(3px);box-shadow:0 3px 0 #2443b8}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(460px,100%);z-index:50;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:linear-gradient(170deg,#121c46,#0a1130);border-left:1px solid var(--line);box-shadow:-20px 0 50px rgba(0,0,0,.6);transform:translateX(105%);transition:transform .3s ease}
+.drawer.open{transform:none}
+.dhead{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dhead .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 32% 28%,#c3d1ff,#4d74ff 45%,#1c3290);font-size:20px;box-shadow:0 3px 0 #050916}
+.dhead h3{font-size:18px}.dhead small{display:block;color:var(--mut);font:500 12px Inter,sans-serif}
+.dhead button{margin-left:auto;border:1px solid var(--line);background:var(--bg2);border-radius:10px;width:44px;height:44px;font-size:18px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:8px 14px;min-height:40px;font-size:14px}
+.msgs{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.m{max-width:90%;padding:11px 15px;border-radius:14px;white-space:pre-wrap;font-size:15px;line-height:1.5}
+.m.u{align-self:flex-end;background:var(--co);color:#fff;border-bottom-right-radius:4px}
+.m.a{align-self:flex-start;background:var(--bg2);border:1px solid var(--line);border-bottom-left-radius:4px}
+.m.s{align-self:flex-start;font-size:13px;color:var(--mut);padding:4px 10px;background:none}
+.cin{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.cin textarea{flex:1;resize:none;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);min-height:46px;max-height:140px;color:var(--ink)}
+.cin button{border:0;background:var(--co);color:#fff;border-radius:12px;padding:0 18px;font-weight:700;min-height:46px;box-shadow:0 3px 0 #2443b8}
+.cin button:disabled{opacity:.5}
+.scrim{position:fixed;inset:0;z-index:45;background:rgba(3,6,18,.55);opacity:0;pointer-events:none;transition:opacity .3s}
+.scrim.open{opacity:1;pointer-events:auto}
+</style>
+<button class="fab" id="fab" aria-controls="drawer">🤖 <span id="t-fab"></span></button>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="AI agent" aria-hidden="true">
+  <div class="dhead"><div class="av">🤖</div><div><h3 id="t-ai"></h3><small id="t-ail"></small></div><button id="dclose" aria-label="Close">✕</button></div>
+  <div class="chips" id="chips"></div>
+  <div class="msgs" id="msgs" aria-live="polite"></div>
+  <form class="cin" id="cform"><textarea id="cq" rows="1"></textarea><button id="csend" type="submit" aria-label="Send">➤</button></form>
+</aside>
+
+<style>
+footer{border-top:1px solid var(--line);padding:26px 0 40px;font-size:14px;color:var(--mut)}
+footer b{color:var(--ink)}
+</style>
+<footer><div class="wrap"><p id="t-disc"></p><p id="t-src"></p></div></footer>
+
+<script>
+/* Crypto analysis engine (multi-resolution).
+   daily: Crypto.com 1D candles asc [{t,o,h,l,c}] (~30)
+   h4:    Crypto.com 4h candles asc (~50)
+   long:  {c:[closes], step: days per bar} from CoinGecko 365d (~120 points)
+*/
+const Engine = (() => {
+  const sma = (a, n) => a.map((_, i) => { if (i < n - 1) return null; let s = 0; for (let j = i - n + 1; j <= i; j++) s += a[j]; return s / n; });
+  const ema = (a, n) => { const k = 2 / (n + 1), o = []; let p = null; a.forEach((x, i) => { if (x == null) { o.push(null); return; } p = p == null ? x : x * k + p * (1 - k); o.push(i < n - 1 ? null : p); }); return o; };
+  const rsi = (c, n = 14) => {
+    const o = Array(c.length).fill(null); if (c.length <= n) return o;
+    let g = 0, l = 0;
+    for (let i = 1; i <= n; i++) { const d = c[i] - c[i - 1]; d > 0 ? g += d : l -= d; }
+    g /= n; l /= n; o[n] = l === 0 ? 100 : 100 - 100 / (1 + g / l);
+    for (let i = n + 1; i < c.length; i++) { const d = c[i] - c[i - 1]; g = (g * (n - 1) + Math.max(d, 0)) / n; l = (l * (n - 1) + Math.max(-d, 0)) / n; o[i] = l === 0 ? 100 : 100 - 100 / (1 + g / l); }
+    return o;
+  };
+  const macd = c => {
+    const a = ema(c, 12), b = ema(c, 26), line = c.map((_, i) => a[i] != null && b[i] != null ? a[i] - b[i] : null);
+    const s0 = line.findIndex(x => x != null), sig = Array(c.length).fill(null);
+    if (s0 >= 0) ema(line.slice(s0), 9).forEach((x, i) => sig[s0 + i] = x);
+    return { line, sig, hist: line.map((x, i) => x != null && sig[i] != null ? x - sig[i] : null) };
+  };
+  const boll = (c, n = 20, k = 2) => sma(c, n).map((m, i) => { if (m == null) return null; let s = 0; for (let j = i - n + 1; j <= i; j++) s += (c[j] - m) ** 2; const sd = Math.sqrt(s / n); return { mid: m, up: m + k * sd, lo: m - k * sd }; });
+  const atr = (k, n = 14) => ema(k.map((x, i) => { const pc = i ? k[i - 1].c : x.c; return Math.max(x.h - x.l, Math.abs(x.h - pc), Math.abs(x.l - pc)); }), Math.min(n, k.length));
+  const lr = c => c.slice(1).map((x, i) => Math.log(x / c[i]));
+  const mean = a => a.reduce((s, x) => s + x, 0) / a.length;
+  const std = a => { const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) ** 2, 0) / Math.max(1, a.length - 1)); };
+  const pct = (s, p) => { const i = (s.length - 1) * p, lo = Math.floor(i), hi = Math.ceil(i); return s[lo] + (s[hi] - s[lo]) * (i - lo); };
+  const last = a => { for (let i = a.length - 1; i >= 0; i--) if (a[i] != null) return a[i]; return null; };
+  const rng = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  function swings(hs, ls, w) {
+    const pts = [];
+    for (let i = w; i < hs.length - w; i++) {
+      let H = true, L = true;
+      for (let j = i - w; j <= i + w; j++) { if (hs[j] > hs[i]) H = false; if (ls[j] < ls[i]) L = false; }
+      if (H) pts.push(hs[i]); if (L) pts.push(ls[i]);
+    }
+    return pts;
+  }
+  function levels(daily, long, price) {
+    const pts = swings(daily.map(x => x.h), daily.map(x => x.l), 3);
+    const lc = long.c.slice(-Math.round(180 / long.step));
+    pts.push(...swings(lc, lc, 2));
+    pts.push(Math.min(...daily.map(x => x.l)), Math.max(...daily.map(x => x.h)));
+    pts.sort((a, b) => a - b);
+    const cl = [];
+    for (const p of pts) { const z = cl[cl.length - 1]; if (z && (p - z.p) / z.p < 0.02) { z.p = (z.p * z.n + p) / (z.n + 1); z.n++; } else cl.push({ p, n: 1 }); }
+    return {
+      sup: cl.filter(x => x.p < price * 0.995).sort((a, b) => b.p - a.p).slice(0, 3),
+      res: cl.filter(x => x.p > price * 1.005).sort((a, b) => a.p - b.p).slice(0, 3)
+    };
+  }
+
+  function analyze({ daily, h4, long, price }) {
+    const dc = daily.map(x => x.c), hc = h4.map(x => x.c), L = long.c.concat(price);
+    const p50 = Math.max(2, Math.round(50 / long.step)), p200 = Math.max(3, Math.round(200 / long.step));
+    const v = {
+      price,
+      rsi: last(rsi(dc)),
+      rsi4h: last(rsi(hc)),
+      bb: last(boll(dc, Math.min(20, dc.length))),
+      atr: last(atr(daily)),
+      ma50: last(sma(L, p50)),
+      ma200: L.length >= p200 ? last(sma(L, p200)) : null
+    };
+    const md = macd(hc); v.hist = last(md.hist); v.histPrev = md.hist[md.hist.length - 2];
+    const parts = [], add = (key, val, w) => parts.push({ key, val, w });
+    if (v.ma200 != null) add(price > v.ma200 ? 'aboveMa200' : 'belowMa200', price > v.ma200 ? 1 : -1, 25);
+    if (v.ma50 != null) add(price > v.ma50 ? 'aboveMa50' : 'belowMa50', price > v.ma50 ? 1 : -1, 15);
+    if (v.ma50 != null && v.ma200 != null) add(v.ma50 > v.ma200 ? 'golden' : 'death', v.ma50 > v.ma200 ? 1 : -1, 15);
+    if (v.hist != null) add(v.hist > 0 ? 'macdUp' : 'macdDown', v.hist > 0 ? (v.hist >= v.histPrev ? 1 : .5) : (v.hist <= v.histPrev ? -1 : -.5), 20);
+    if (v.rsi != null) add(v.rsi < 30 ? 'rsiLow' : v.rsi > 70 ? 'rsiHigh' : 'rsiMid', v.rsi < 30 ? 1 : v.rsi > 70 ? -1 : (v.rsi - 50) / 40, 15);
+    if (v.bb) { const pos = (price - v.bb.lo) / ((v.bb.up - v.bb.lo) || 1); v.bbPos = pos; add(pos < .1 ? 'bbLow' : pos > .9 ? 'bbHigh' : 'bbMid', pos < .1 ? .6 : pos > .9 ? -.6 : 0, 10); }
+    const ws = parts.reduce((s, p) => s + p.w, 0) || 1;
+    const score = Math.round(parts.reduce((s, p) => s + p.val * p.w, 0) / ws * 100);
+    const trend = v.ma50 != null && v.ma200 != null
+      ? (price > v.ma50 && v.ma50 > v.ma200 ? 'up' : price < v.ma50 && v.ma50 < v.ma200 ? 'down' : 'side')
+      : 'side';
+    const dRet = lr(dc.concat(price));
+    const volD = std(dRet), lRet = lr(L), volL = std(lRet) / Math.sqrt(long.step);
+    const at = (arr, back) => arr.length > back ? arr[arr.length - 1 - back] : null;
+    return {
+      v, score, parts, trend,
+      vol: { recentDaily: volD, longDaily: volL, recentAnn: volD * Math.sqrt(365), longAnn: volL * Math.sqrt(365) },
+      change: { d7: at(dc, 7) ? price / at(dc, 7) - 1 : null, d30: dc[0] ? price / dc[0] - 1 : null, d365: L[0] ? price / L[0] - 1 : null },
+      levels: levels(daily, long, price),
+      drift: mean(lRet) / long.step
+    };
+  }
+
+  /* Monte Carlo: daily steps, Student-t(4) shocks, horizon-blended volatility, drift = half of 1y trend, capped */
+  function forecast(a, horizons = [7, 30, 90, 365], paths = 4000, seed = 11, k = 1, tilt = 0) {
+    const price = a.v.price, R = rng(seed), maxH = Math.max(...horizons);
+    const gauss = () => { let u = 0, v = 0; while (!u) u = R(); v = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); };
+    const tScale = Math.sqrt(2 / 4); // var of t(4) = 2 -> rescale to unit
+    const t4 = () => { const z = gauss(); let ch = 0; for (let i = 0; i < 4; i++) { const g = gauss(); ch += g * g; } return z / Math.sqrt(ch / 4) * tScale; };
+    const mu = Math.max(-0.4 / 365, Math.min(0.4 / 365, a.drift * 0.5));
+    const sig = d => { const w = Math.max(.15, Math.min(.7, 7 / d)); return (1 + (k - 1) * Math.min(1, d / 30)) * (w * a.vol.recentDaily + (1 - w) * a.vol.longDaily); };
+    const tl = Math.max(-1, Math.min(1, tilt)) * 0.15 * a.vol.longDaily; // factor-signal drift, fades over ~45 days
+    const cols = Array.from({ length: maxH }, () => new Float64Array(paths));
+    for (let p = 0; p < paths; p++) {
+      let s = 0;
+      for (let d = 1; d <= maxH; d++) { const sg = sig(d); s += mu * Math.exp(-d / 30) + tl * Math.exp(-d / 45) + sg * t4(); cols[d - 1][p] = s; }
+    }
+    const cone = [], h = {};
+    for (let d = 1; d <= maxH; d++) {
+      const a2 = cols[d - 1].sort();
+      let upd = 0; for (const xv of a2) if (xv > 0) upd++;
+      const q = { d, pUp: upd / paths, p10: price * Math.exp(pct(a2, .1)), p25: price * Math.exp(pct(a2, .25)), p50: price * Math.exp(pct(a2, .5)), p75: price * Math.exp(pct(a2, .75)), p90: price * Math.exp(pct(a2, .9)) };
+      cone.push(q);
+      if (horizons.includes(d)) {
+        let up = 0, u10 = 0, d10 = 0; const lu = Math.log(1.1), ld = Math.log(.9);
+        for (const x of a2) { if (x > 0) up++; if (x > lu) u10++; if (x < ld) d10++; }
+        h[d] = { ...q, pUp: up / paths, p10up: u10 / paths, p10dn: d10 / paths };
+      }
+    }
+    return { price, h, cone, mu: mu * 30 };
+  }
+
+
+  /* How often past 30-day outcomes landed inside the model's 50% / 80% ranges (zero-drift, rolling vol) */
+  function calibrate(long, days = 30) {
+    const c = long.c, st = long.step, hb = Math.max(1, Math.round(days / st)), win = Math.max(10, Math.round(60 / st));
+    const q50 = 0.524, q80 = 1.084; // t(4) quantiles scaled to unit variance
+    const zs = [];
+    for (let i = win; i + hb < c.length; i++) {
+      const sd = std(lr(c.slice(i - win, i + 1))) / Math.sqrt(st) * Math.sqrt(days);
+      if (sd > 0) zs.push(Math.abs(Math.log(c[i + hb] / c[i]) / sd));
+    }
+    if (zs.length < 12) return null;
+    const hit = (k, q) => zs.filter(z => z <= q * k).length / zs.length;
+    const k = Math.max(0.85, Math.min(1.6, pct(zs.slice().sort((x, y) => x - y), 0.8) / q80));
+    return { n: zs.length, raw50: hit(1, q50), raw80: hit(1, q80), k, adj50: hit(k, q50), adj80: hit(k, q80) };
+  }
+
+  /* Probability that price touches target before stop, starting at entry (Monte Carlo, daily steps) */
+  function hitProb(a, entry, stop, target, k = 1, days = 90, paths = 3000, seed = 21) {
+    if (!(entry > 0 && stop > 0 && target > 0) || stop >= entry || target <= entry) return null;
+    const R = rng(seed), gauss = () => { let u = 0; while (!u) u = R(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * R()); };
+    const t4 = () => { const z = gauss(); let ch = 0; for (let i = 0; i < 4; i++) { const g = gauss(); ch += g * g; } return z / Math.sqrt(ch / 4) * Math.SQRT1_2; };
+    const mu = Math.max(-0.4 / 365, Math.min(0.4 / 365, a.drift * 0.5));
+    const ls = Math.log(stop / entry), lt = Math.log(target / entry);
+    let win = 0, loss = 0, tw = 0;
+    for (let p = 0; p < paths; p++) {
+      let s = 0;
+      for (let d = 1; d <= days; d++) {
+        const w = Math.max(.15, Math.min(.7, 7 / d)), sg = (1 + (k - 1) * Math.min(1, d / 30)) * (w * a.vol.recentDaily + (1 - w) * a.vol.longDaily);
+        s += mu * Math.exp(-d / 30) + sg * t4();
+        if (s <= ls) { loss++; break; }
+        if (s >= lt) { win++; tw += d; break; }
+      }
+    }
+    return { win: win / paths, loss: loss / paths, none: 1 - (win + loss) / paths, avgDays: win ? tw / win : null };
+  }
+
+  /* Fundamental score from CoinGecko market data (-100..100) with readable parts */
+  function fundamentals(m, long) {
+    if (!m) return null;
+    const parts = [];
+    const rank = m.marketCapRank;
+    if (rank) parts.push({ k: 'rank', v: rank, s: rank <= 3 ? 1 : rank <= 10 ? .6 : rank <= 30 ? .2 : -.3, w: 25 });
+    const liq = m.totalVolume && m.marketCap ? m.totalVolume / m.marketCap : null;
+    if (liq != null) parts.push({ k: 'liq', v: liq, s: liq >= .08 ? .8 : liq >= .03 ? .4 : liq >= .01 ? 0 : -.6, w: 20 });
+    const sup = m.maxSupply && m.circulatingSupply ? m.circulatingSupply / m.maxSupply : null;
+    parts.push({ k: 'supply', v: sup, s: sup == null ? -.2 : sup >= .9 ? .8 : sup >= .7 ? .4 : sup >= .5 ? 0 : -.4, w: 15 });
+    const fdv = m.fullyDilutedValuation && m.marketCap ? m.fullyDilutedValuation / m.marketCap : null;
+    if (fdv != null) parts.push({ k: 'fdv', v: fdv, s: fdv <= 1.1 ? .6 : fdv <= 1.5 ? .1 : -.6, w: 15 });
+    const c = long.c, hi = Math.max(...c), dd = c[c.length - 1] / hi - 1;
+    parts.push({ k: 'drawdown', v: dd, s: dd > -.2 ? .5 : dd > -.4 ? 0 : dd > -.6 ? -.4 : -.8, w: 25 });
+    const ws = parts.reduce((s, p) => s + p.w, 0);
+    return { score: Math.round(parts.reduce((s, p) => s + p.s * p.w, 0) / ws * 100), parts, rank, liq, sup, fdv, dd, mcap: m.marketCap, vol: m.totalVolume };
+  }
+
+  /* Market regime score from global data + volatility regime (-100..100) */
+  function market(g, a, sym) {
+    const parts = [];
+    if (g && isFinite(g.marketCapChangePercentage24hUsd)) { const x = g.marketCapChangePercentage24hUsd; parts.push({ k: 'mcap24', v: x, s: Math.max(-1, Math.min(1, x / 4)), w: 30 }); }
+    if (g && isFinite(g.btcDominancePct)) { const d = g.btcDominancePct; parts.push({ k: 'dom', v: d, s: sym === 'BTC' ? (d > 55 ? .4 : 0) : (d > 58 ? -.5 : d < 48 ? .5 : 0), w: 20 }); }
+    const vr = a.vol.recentDaily / (a.vol.longDaily || a.vol.recentDaily);
+    parts.push({ k: 'volRegime', v: vr, s: vr > 1.4 ? -.7 : vr > 1.1 ? -.3 : vr < .8 ? .3 : 0, w: 25 });
+    const m30 = a.change.d30;
+    if (m30 != null) parts.push({ k: 'mom30', v: m30, s: Math.max(-1, Math.min(1, m30 / .25)), w: 25 });
+    const ws = parts.reduce((s, p) => s + p.w, 0) || 1;
+    return { score: Math.round(parts.reduce((s, p) => s + p.s * p.w, 0) / ws * 100), parts };
+  }
+
+  /* Long-only backtest on long series (bars of `step` days) */
+  function backtest(long, strat, fee = 0.001) {
+    const c = long.c, st = long.step, r = rsi(c), f = sma(c, Math.round(50 / st)), s = sma(c, Math.round(200 / st > c.length / 2 ? c.length / 3 : 200 / st));
+    const rule = {
+      rsi: i => r[i] == null ? null : r[i] < 30 ? 'buy' : r[i] > 70 ? 'sell' : null,
+      ma: i => f[i] == null || s[i] == null || f[i - 1] == null || s[i - 1] == null ? null : f[i - 1] <= s[i - 1] && f[i] > s[i] ? 'buy' : f[i - 1] >= s[i - 1] && f[i] < s[i] ? 'sell' : null,
+      trend: i => f[i] == null ? null : c[i] > f[i] * 1.01 ? 'buy' : c[i] < f[i] * .99 ? 'sell' : null,
+      hold: i => i === 1 ? 'buy' : null
+    }[strat];
+    let cash = 1, coins = 0, entry = 0, peak = 1, mdd = 0, wins = 0, trades = 0; const eq = [1];
+    for (let i = 1; i < c.length; i++) {
+      const sg = rule(i);
+      if (sg === 'buy' && !coins) { coins = cash * (1 - fee) / c[i]; cash = 0; entry = c[i]; }
+      else if (sg === 'sell' && coins) { cash = coins * c[i] * (1 - fee); coins = 0; trades++; if (c[i] > entry * 1.002) wins++; }
+      const e = cash + coins * c[i]; eq.push(e); peak = Math.max(peak, e); mdd = Math.max(mdd, 1 - e / peak);
+    }
+    if (coins) { trades++; if (c[c.length - 1] > entry) wins++; }
+    return { ret: eq[eq.length - 1] - 1, mdd, trades, winRate: trades ? wins / trades : null, eq, open: !!coins };
+  }
+
+  function risk({ deposit, riskPct, entry, stop }) {
+    const dist = Math.abs(entry - stop) / entry;
+    if (!(deposit > 0 && riskPct > 0 && entry > 0 && stop > 0 && dist > 0)) return null;
+    const loss = deposit * riskPct / 100, size = loss / dist, sz = Math.min(size, deposit), dir = stop < entry ? 1 : -1;
+    return { loss, size: sz, capped: size > deposit, qty: sz / entry, dist, tp2: entry + dir * Math.abs(entry - stop) * 2, tp3: entry + dir * Math.abs(entry - stop) * 3 };
+  }
+
+  /* Rule-based entry setups (long only). Each: conditions with pass/fail, status, entry zone, stop, targets, R:R. */
+  function plan(a) {
+    const v = a.v, p = v.price, atrv = v.atr || p * 0.03;
+    const sup = a.levels.sup.map(x => x.p), res = a.levels.res.map(x => x.p);
+    const s1 = sup[0] ?? p - 2 * atrv, s2 = sup[1] ?? s1 - 2 * atrv;
+    const r1 = res[0] ?? p + 2 * atrv, r2 = res[1] ?? r1 + 2 * atrv;
+    const mk = (key, conds, zone, stop, t1, t2) => {
+      const top = zone[1], ups = res.filter(r => r > top * 1.02);
+      if (!(t1 > top * 1.02)) t1 = ups[0] ?? top + 2 * atrv;
+      if (!(t2 > t1 * 1.01)) t2 = ups.find(r => r > t1 * 1.01) ?? t1 + 2 * atrv;
+      if (!(stop < zone[0])) stop = zone[0] - atrv;
+      const ok = conds.filter(c => c.ok).length, n = conds.length;
+      const mid = (zone[0] + zone[1]) / 2, rr = (t1 - mid) / Math.max(mid - stop, 1e-9);
+      return { key, conds, ok, n, status: ok === n ? 'go' : ok === n - 1 ? 'near' : 'wait', zone, stop, t1, t2, rr, inZone: p >= zone[0] && p <= zone[1], dist: (zone[1] < p ? zone[1] : zone[0] > p ? zone[0] : p) / p - 1 };
+    };
+    const pull = mk('pullback', [
+      { k: 'nearSup', ok: p - s1 <= 1.5 * atrv },
+      { k: 'rsiBelow45', ok: v.rsi != null && v.rsi < 45 },
+      { k: 'notDown', ok: a.trend !== 'down' },
+      { k: 'macdTurn', ok: v.hist != null && v.hist >= v.histPrev }
+    ], [s1, s1 + 0.5 * atrv], s1 - atrv, r1, r2);
+    const lo = v.ma50 != null ? v.ma50 : p - atrv;
+    const tz = p > lo ? [Math.max(lo, p - atrv), p] : [lo, lo + 0.5 * atrv];
+    const tUp = res.filter(x => x > tz[1] * 1.01);
+    const trend = mk('trend', [
+      { k: 'aboveMa50', ok: v.ma50 != null && p > v.ma50 },
+      { k: 'ma50AboveMa200', ok: v.ma50 != null && v.ma200 != null && v.ma50 > v.ma200 },
+      { k: 'macdUp', ok: v.hist != null && v.hist > 0 },
+      { k: 'rsi45to70', ok: v.rsi != null && v.rsi >= 45 && v.rsi <= 70 }
+    ], tz, tz[0] - 1.5 * atrv, tUp[0] ?? tz[1] + 3 * atrv, tUp[1] ?? tz[1] + 5 * atrv);
+    const bounce = mk('oversold', [
+      { k: 'rsiBelow30', ok: v.rsi != null && v.rsi < 30 },
+      { k: 'bbLow', ok: v.bbPos != null && v.bbPos < 0.1 },
+      { k: 'macdTurn', ok: v.hist != null && v.hist >= v.histPrev }
+    ], [Math.min(p, v.bb ? v.bb.lo : p) - 0.5 * atrv, Math.min(p, v.bb ? v.bb.lo : p) + 0.25 * atrv], Math.min(s2 - 0.5 * atrv, Math.min(p, v.bb ? v.bb.lo : p) - 1.5 * atrv), v.bb ? v.bb.mid : r1, r1);
+    const all = [pull, trend, bounce];
+    const best = all.slice().sort((x, y) => ({ go: 2, near: 1, wait: 0 }[y.status] - { go: 2, near: 1, wait: 0 }[x.status]) || (y.ok / y.n - x.ok / x.n))[0];
+    return { setups: all, best, watch: [s1, s2].filter(x => x < p), breakout: r1 };
+  }
+
+  return { sma, ema, rsi, macd, boll, atr, analyze, forecast, backtest, risk, plan, calibrate, hitProb, fundamentals, market };
+})();
+if (typeof module !== 'undefined') module.exports = Engine;
+
+/* Public build: talks to the exchanges' open APIs directly (no Claude connectors needed). */
+const PUBLIC = (() => {
+  const CDC = 'https://api.crypto.com/exchange/v1/public/';
+  const BIN = 'https://data-api.binance.vision/api/v3/';
+  const CG = 'https://api.coingecko.com/api/v3/';
+  const cache = new Map();
+  async function getJSON(url, stale) {
+    const hit = cache.get(url);
+    if (hit && Date.now() - hit.t < stale) return hit.v;
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+    try {
+      const r = await fetch(url, { signal: ctl.signal });
+      if (!r.ok) throw { code: r.status === 429 ? 'rate_limited' : 'upstream_error', message: 'HTTP ' + r.status, retryable: r.status === 429 };
+      const v = await r.json();
+      cache.set(url, { t: Date.now(), v });
+      return v;
+    } catch (e) {
+      if (hit) return hit.v; // keep last good data
+      throw e && e.code ? e : { code: 'upstream_error', message: String(e && e.message || e) };
+    } finally { clearTimeout(to); }
+  }
+  const iso = (ms) => new Date(+ms).toISOString();
+  const binSym = (ins) => ins.replace('_', '');
+  const binTf = { '1D': '1d', '4h': '4h', '1m': '1m', '5m': '5m', '15m': '15m', '7D': '1w' };
+  async function ticker(ins, stale) {
+    try {
+      const d = (await getJSON(`${CDC}get-tickers?instrument_name=${ins}`, stale)).result.data[0];
+      return { data: [{ instrument_name: ins, last: d.a, high: d.h, low: d.l, change: d.c }] };
+    } catch (_) {
+      const d = await getJSON(`${BIN}ticker/24hr?symbol=${binSym(ins)}`, stale);
+      return { data: [{ instrument_name: ins, last: d.lastPrice, high: d.highPrice, low: d.lowPrice, change: String(+d.priceChangePercent / 100) }] };
+    }
+  }
+  async function candles(ins, tf, stale) {
+    try {
+      const rows = (await getJSON(`${CDC}get-candlestick?instrument_name=${ins}&timeframe=${tf}&count=50`, stale)).result.data;
+      if (!rows || !rows.length) throw 0;
+      return { data: rows.map((x) => ({ open: x.o, high: x.h, low: x.l, close: x.c, timestamp: iso(x.t) })) };
+    } catch (_) {
+      const rows = await getJSON(`${BIN}klines?symbol=${binSym(ins)}&interval=${binTf[tf] || '1d'}&limit=50`, stale);
+      return { data: rows.map((k) => ({ open: k[1], high: k[2], low: k[3], close: k[4], timestamp: iso(k[0]) })) };
+    }
+  }
+  const tools = {
+    'Crypto.com': {
+      get_ticker: (i, st) => ticker(i.instrument_name, st || 15000),
+      get_candlestick: (i, st) => candles(i.instrument_name, i.timeframe, st || 60000),
+    },
+    CoinGecko: {
+      'get-coin-market-chart': async (i, st) => {
+        const d = await getJSON(`${CG}coins/${encodeURIComponent(i.id)}/market_chart?vs_currency=usd&days=${i.days}&interval=daily`, st || 3600000);
+        const p = (d.prices || []).filter((x) => x && isFinite(x[1]));
+        return { id: i.id, startTs: p[0][0], endTs: p[p.length - 1][0], prices: p.map((x) => x[1]) };
+      },
+      'get-coin-markets': async (i, st) => {
+        const d = await getJSON(`${CG}coins/markets?vs_currency=usd&ids=${(i.ids || []).map(encodeURIComponent).join(',')}`, st || 300000);
+        return { coins: d.map((c) => ({ id: c.id, symbol: c.symbol, name: c.name, currentPrice: c.current_price, marketCap: c.market_cap, marketCapRank: c.market_cap_rank, totalVolume: c.total_volume, priceChangePercentage24h: c.price_change_percentage_24h, fullyDilutedValuation: c.fully_diluted_valuation, circulatingSupply: c.circulating_supply, maxSupply: c.max_supply })) };
+      },
+      'get-global-market': async (i, st) => {
+        const d = (await getJSON(`${CG}global`, st || 300000)).data;
+        return { totalMarketCapUsd: d.total_market_cap.usd, marketCapChangePercentage24hUsd: d.market_cap_change_percentage_24h_usd, totalVolumeUsd: d.total_volume.usd, btcDominancePct: d.market_cap_percentage.btc, ethDominancePct: d.market_cap_percentage.eth };
+      },
+      'get-crypto-news': async () => ({ articles: [] }), // no free public news feed
+      'get-trending': async (i, st) => {
+        const d = await getJSON(`${CG}search/trending`, st || 600000);
+        return { coins: (d.coins || []).map((c) => ({ id: c.item.id, symbol: c.item.symbol, name: c.item.name, marketCapRank: c.item.market_cap_rank, price: c.item.data && c.item.data.price, priceChangePercentage24h: c.item.data && c.item.data.price_change_percentage_24h && c.item.data.price_change_percentage_24h.usd })) };
+      },
+      'search-coingecko': async (i, st) => {
+        const d = await getJSON(`${CG}search?query=${encodeURIComponent(i.query)}`, st || 3600000);
+        return { status: 'ok', candidates: (d.coins || []).slice(0, 8).map((c) => ({ identity: { type: 'coin', id: c.id }, name: c.name, symbol: c.symbol, marketCapRank: c.market_cap_rank })) };
+      },
+      'get-coin-info': async (i, st) => {
+        const d = await getJSON(`${CG}coins/${encodeURIComponent(i.id)}?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false`, st || 86400000);
+        return { id: d.id, name: d.name, symbol: d.symbol, description: (d.description && d.description.en || '').slice(0, 1500), categories: d.categories, homepage: d.links && d.links.homepage && d.links.homepage[0], genesisDate: d.genesis_date };
+      },
+    },
+  };
+  const mcp = {
+    async callTool(server, tool, input, opts) {
+      const f = tools[server] && tools[server][tool];
+      if (!f) throw { code: 'not_in_manifest', message: tool };
+      const st = opts && opts.cache && opts.cache.staleTime;
+      return { payload: await f(input || {}, st) };
+    },
+    watchTool(server, tool, input, handler, opts) {
+      let stop = false;
+      const run = () => { if (stop || document.visibilityState !== 'visible') return; mcp.callTool(server, tool, input, { cache: { staleTime: 5000 } }).then((r) => { if (!stop) handler({ type: 'data', result: r }); }, (e) => { if (!stop) handler({ type: 'error', error: e }); }); };
+      setTimeout(run, 0);
+      const iv = setInterval(run, Math.max(15000, (opts && opts.refetchInterval) || 30000));
+      document.addEventListener('visibilitychange', run);
+      return () => { stop = true; clearInterval(iv); document.removeEventListener('visibilitychange', run); };
+    },
+  };
+  return { mcp };
+})();
+
+</script>
+<script>
+{
+const COINS=[['BTC','bitcoin'],['ETH','ethereum'],['SOL','solana'],['XRP','ripple'],['DOGE','dogecoin'],['ADA','cardano'],['AVAX','avalanche-2'],['LINK','chainlink'],['LTC','litecoin'],['DOT','polkadot']];
+const HZ=[7,30,60,90,365];
+const MON={uz:['январ','феврал','март','апрел','май','июн','июл','август','сентябр','октябр','ноябр','декабр'],ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+const T={
+uz:{title:'Крипто таҳлилчи',fut:'Келажак прогнози',futl:'Исталган кунни танланг — робот ўша санада нарх қанча бўлишини, кўтариладими ёки тушадими, айтади.',fq:[[1,'Эртага'],[7,'1 ҳафта'],[30,'1 ой'],[90,'3 ой'],[180,'6 ой'],[365,'1 йил'],[730,'2 йил']],fmin:'Эртага',fmax:'2 йилдан кейин',fon:(d,n)=>`${d} (${n} кундан кейин)`,fmed:'Энг эҳтимолий нарх',fr80:'10 тадан 8 ҳолатда',fr50:'10 тадан 5 ҳолатда',fup:'Кўтарилиш эҳтимоли',fdn:'Тушиш эҳтимоли',fx2:'Нарх икки баравар ошиши',fhalf:'Нарх икки баравар тушиши',fwhy:(t)=>`Сабаб: умумий баҳо ${t}. Узоқ муддатда оралиқ кенгаяди — бу ноаниқлик ошишини билдиради.`,mon:'12 ойлик йўл харитаси',mrow:(m)=>`${m}-ой`,dInst:'💻 Компьютерга ўрнатиш',dOpen:'💻 Дастурни очиш',dPerm:'🔔 Трей ва билдиришномаларни ёқиш',dShow:'Ойнани очиш',dNotV:(c,v,p)=>`${c}: сигнал ўзгарди — ${v} (нарх ${p})`,dNotZ:(c,p,z,s)=>`${c} сотиб олиш зонасига кирди: ${p} (зона ${z}, стоп ${s})`,fab:'AI агент',hai:'AI агент',ask:'Бу танга ҳақида AI агентдан сўранг',nav:{signal:'Сигнал',future:'Келажак',live:'Жонли',chart:'График',forecast:'Прогноз',factors:'Омиллар',ta:'Техник',backtest:'Бэктест',risk:'Хавф'},w:{hi:'24с юқори',lo:'24с паст',vol:'24с ҳажм',mc:'Капитал',rk:'Ўрни'},tool:{analyze_coin:'таҳлил қилинмоқда',get_market_data:'бозор маълумоти олинмоқда',get_coin_info:'лойиҳа маълумоти олинмоқда',get_news:'янгиликлар изланмоқда',get_market_overview:'умумий бозор кўрилмоқда',get_live_price:'жонли нарх олинмоқда',risk_calculator:'хавф ҳисобланмоқда',open_coin:'танга очилмоқда'},lch:'Жонли график',tfL:{'1m':'1 дақ','5m':'5 дақ','15m':'15 дақ'},
+ ldir:(d,ch,min)=>d>0?`↗️ Нарх ҳозир ЮҚОРИГА ҳаракатланмоқда (охирги ${min} дақиқада ${ch})`:d<0?`↘️ Нарх ҳозир ПАСТГА ҳаракатланмоқда (охирги ${min} дақиқада ${ch})`:`↔️ Нарх ҳозир бир жойда турибди (охирги ${min} дақиқада ${ch})`,
+ lwin:(ch,h)=>`График оралиғида: ${ch} · ${h}`,lhi:'юқори',llo:'паст',
+ cH:{up:'Хулоса: нарх кўпроқ КЎТАРИЛИШИ эҳтимоли бор',down:'Хулоса: нарх кўпроқ ТУШИШИ эҳтимоли бор',side:'Хулоса: аниқ йўналиш йўқ — нарх ён томонга юриши мумкин'},
+ cWhy:'Сабаблари:',cBut:'Лекин қарши томонда:',cProb:(p)=>`1 ой ичида кўтарилиш эҳтимоли — ${p}, тушиш эҳтимоли — ${100-parseInt(p)}%.`,
+ cWatch:(r,s)=>`Нимани кузатиш керак: нарх ${r} дан юқорига чиқса — ўсиш кучаяди. ${s} дан пастга тушса — тушиш давом этиши мумкин.`,
+ rs:{aboveMa200:'Нарх 200 кунлик ўртачадан юқори — узоқ тренд кучли',belowMa200:'Нарх 200 кунлик ўртачадан паст — узоқ тренд заиф',aboveMa50:'Нарх 50 кунлик ўртачадан юқори — харидорлар кучли',belowMa50:'Нарх 50 кунлик ўртачадан паст — сотувчилар кучли',golden:'MA50 MA200 дан юқори («олтин кесишма»)',death:'MA50 MA200 дан паст («ўлим кесишмаси»)',macdUp:'Қисқа муддатли импульс юқорига',macdDown:'Қисқа муддатли импульс пастга',rsiLow:'RSI 30 дан паст — жуда кўп сотилган, қайтиш бўлиши мумкин',rsiHigh:'RSI 70 дан юқори — қизиб кетган, тузатиш бўлиши мумкин',rsiMidU:'RSI 50 дан юқори — харидорлар бироз кучли',rsiMidD:'RSI 50 дан паст — сотувчилар бироз кучли',bbLow:'Нарх Bollinger пастида — кўпинча қайтади',bbHigh:'Нарх Bollinger юқорисида — қизиб кетган'},
+ rf:{rank:(v,u)=>u?`Бозорда #${v} ўринда — йирик, ишончли лойиҳа`:`Бозорда #${v} ўринда — кичикроқ лойиҳа, хавфлироқ`,liq:(v,u)=>u?`Савдо ҳажми катта (${v}) — олиш-сотиш осон`:`Савдо ҳажми кам (${v}) — нарх кескин сакраши мумкин`,supply:(v,u)=>v==null?'Максимал миқдор чекланмаган — янги тангалар чиқаверади':u?`Тангаларнинг ${v} и чиқарилган — янги эмиссия кам`:`Тангаларнинг фақат ${v} и чиқарилган — келажакда кўп янги танга`,fdv:(v,u)=>u?'Келажакдаги эмиссия нархга кам босим беради':'Келажакда кўп танга чиқади — нархга босим',drawdown:(v,u)=>u?`Нарх йиллик чўққига яқин (${v})`:`Нарх йиллик чўққидан ${v} паст — ишонч заифлашган`,mcap24:(v,u)=>u?`Бутун крипто бозор 24 соатда ўсди (${v})`:`Бутун крипто бозор 24 соатда тушди (${v})`,dom:(v,u,btc)=>btc?(u?`Пул Bitcoin'га оқмоқда (улуш ${v})`:`Bitcoin улуши ${v}`):(u?`Bitcoin улуши паст (${v}) — алткоинлар учун қулай`:`Bitcoin улуши юқори (${v}) — алткоинлар заифроқ`),volRegime:(v,u)=>u?'Бозор тинч — тебраниш одатдагидан паст':`Бозор асабий — тебраниш одатдагидан ${v} юқори`,mom30:(v,u)=>u?`Охирги 30 кунда ${v} ўсди`:`Охирги 30 кунда ${v} тушди`},live:'ЖОНЛИ',sec:'с олдин',sub:'Техник + фундаментал + бозор таҳлили · аниқ кириш режаси · AI ёрдамчи',now:'Ҳозирги нарх',d1:'24 соат',d7:'7 кун',d30:'30 кун',d365:'1 йил',upd:'Янгиланди',
+ st:{buy:'✅ Сотиб олиш сигнали',wait:'⏳ Кутинг',avoid:'⛔ Ҳозир кирманг'},
+ head:{buy:z=>`Нарх ${z} оралиғида — кириш шартлари бажарилди`,wait:z=>`${z} га етганда сотиб олиш`,waitIn:z=>`Нарх зонада (${z}), лекин шартлар тўлиқ эмас`,avoid:z=>`Пасайиш тренди. Кузатиш нуқтаси: ${z}`},
+ why:{buy:(n,p)=>`«${n}» режасининг ҳамма шартлари бажарилди. Режа бўйича мақсадга стопдан олдин етиш эҳтимоли — ${p}.`,wait:(n,d,ok,all)=>`«${n}» режаси: нарх кириш зонасидан ${d} узоқда, шартлар ${ok}/${all}. Нарх зонага етганда ва белгиланган шартлар бажарилганда — кириш вақти.`,waitIn:(n,ok,all)=>`«${n}» режаси: ${ok}/${all} шарт бажарилди. Қолганлари ҳам бажарилишини кутинг.`,avoid:()=>'Умумий баҳо салбий ва ҳеч бир кириш режаси тайёр эмас. Пасайиш вақтида шошилиб сотиб олиш — энг кўп учрайдиган хато.'},
+ zone:'Сотиб олиш нуқтаси',stop:'Стоп-лосс',t1:'1-мақсад',t2:'2-мақсад',rr:'Фойда/хавф',ph:'Мақсадга етиш',days:'кун',away:'узоқда',inzone:'зонада',
+ setup:{pullback:'Қўллаб-қувватлашдан сотиб олиш',trend:'Тренд бўйича кириш',oversold:'Ҳаддан ташқари арзонлашганда'},
+ cond:{nearSup:'Нарх қўллаб-қувватлашга яқин',rsiBelow45:'RSI 45 дан паст',notDown:'Узоқ тренд пастга эмас',macdTurn:'Импульс юқорига бурилмоқда',aboveMa50:'Нарх MA50 дан юқори',ma50AboveMa200:'MA50 MA200 дан юқори',macdUp:'MACD мусбат',rsi45to70:'RSI 45–70 оралиғида',rsiBelow30:'RSI 30 дан паст',bbLow:'Нарх Bollinger пастида'},
+ altL:'Бошқа режалар:',
+ hzL:{7:'1 ҳафта',30:'1 ой',60:'2 ой',90:'3 ой',365:'1 йил'},
+ fct:'Прогноз — содда тилда',fcl:'Робот техник, фундаментал ва бозор омилларини бирлаштириб, нархнинг 4 000 та мумкин бўлган йўлини синаб кўрди. Ҳар бир муддат учун аниқ хулоса — кўтариладими ёки тушадими, қанчага.',
+ storyT:{7:'Шу ҳафта',30:'Шу ой',60:'2 ой ичида',90:'3 ой ичида',365:'1 йилда'},
+ from:(a,b)=>`${a}дан ${b}гача`,
+ call:{up:(p,ch)=>`📈 КЎТАРИЛАДИ: нарх ~${p} гача кўтарилади (${ch})`,down:(p,ch)=>`📉 ТУШАДИ: нарх ~${p} гача тушади (${ch})`,flat:(p,ch)=>`↔️ ДЕЯРЛИ ЎЗГАРМАЙДИ: нарх ~${p} атрофида қолади (${ch})`},conf:c=>`Робот ишончи: ${c}`,story:(lo,hi)=>`10 ҳолатдан 8 тасида нарх ${lo} билан ${hi} орасида бўлади.`,fcHead:'Робот прогнози',
+ lean:p=>p>=.6?`📈 Кўтарилишга кўпроқ мойил (${p100(p)})`:p>=.53?`↗️ Бироз юқорига мойил (${p100(p)})`:p>.47?`↔️ Тенг: қайси томонга кетиши номаълум (${p100(p)})`:p>.4?`↘️ Бироз пастга мойил (кўтарилиш ${p100(p)})`:`📉 Тушишга кўпроқ мойил (кўтарилиш ${p100(p)})`,
+ rngL:'80% оралиқ · сариқ — ҳозирги нарх · оқ — энг эҳтимолий',
+ calib:(r80,a80,k)=>`Модел текшируви: ўтган йилда 30 кунлик «10 тадан 8» оралиқ ${r80} ҳолатда тўғри чиққан${k>1.02?`. Шунинг учун оралиқлар ${k.toFixed(2)} марта кенгайтирилди — энди ${a80}`:''}. Прогноз статистик баҳо: янгиликлар ва катта ўйинчилар уни ўзгартириши мумкин.`,
+ fac:'Омиллар таҳлили',facl:'Учта томон: техник (графика), фундаментал (лойиҳанинг ўзи) ва умумий бозор. Ҳар бири −100 дан +100 гача баҳоланади.',
+ tot:'Умумий баҳо',totT:s=>s>=35?'Ижобий: кўп омиллар ўсиш томонида':s>=10?'Бироз ижобий':s>-10?'Нейтрал: омиллар аралаш':s>-35?'Бироз салбий':'Салбий: кўп омиллар пасайиш томонида',totX:(t,f,m)=>`Техник ${t} · Фундаментал ${f} · Бозор ${m}. Умумий баҳо = 55% техник + 25% фундаментал + 20% бозор.`,
+ fxN:{tech:'Техник',fund:'Фундаментал',mkt:'Бозор'},
+ fxP:{trend:'Узоқ тренд',ma:'MA50 / MA200',macd:'Импульс (MACD 4с)',rsi:'RSI (14 кун)',bb:'Bollinger ўрни',rank:'Капитал бўйича ўрни',liq:'Ликвидлик (ҳажм / капитал)',supply:'Чиқарилган танга (максимумдан)',fdv:'Тўлиқ эмиссия / капитал',drawdown:'1 йиллик чўққидан',mcap24:'Бутун бозор 24 соатда',dom:'Bitcoin улуши',volRegime:'Тебраниш (ҳозир / одатда)',mom30:'30 кунлик импульс'},
+ fxH:{rank:'Юқори ўрин — ишончлироқ лойиҳа',liq:'Кўп савдо — олиш-сотиш осон',supply:'Максимумга яқин — янги танга кам чиқади',fdv:'1 га яқин — келажакда «сув босиш» хавфи кам',drawdown:'Чўққидан қанча арзонлашган',mcap24:'Бутун бозор кайфияти',dom:'Юқори улуш — пул Bitcoin’га қочган',volRegime:'1 дан катта — бозор асабий',mom30:'Охирги ойдаги ҳаракат'},
+ noMax:'чегарасиз',trd:{up:'юқорига',down:'пастга',side:'аниқ эмас'},
+ news:'Янгиликлар',newsl:'Сарлавҳалар ўз ҳолича, CoinGecko орқали. Ўқиб, ўзингиз баҳоланг.',noNews:'Янгиликлар топилмади.',ago:{m:'дақ',h:'соат',d:'кун'},
+ ta:'Техник кўрсаткичлар',tal:'Ҳар бир кўрсаткич нима деяпти — содда тилда.',lv:'Муҳим нарх даражалари',res:'Қаршилик (тўсиқ)',sup:'Қўллаб-қувватлаш (таянч)',nowL:'Ҳозир',
+ ind:{rsi:['RSI (14 кун)',v=>v<30?'Жуда кўп сотилган — кўпинча қайтиш бўлади.':v>70?'Жуда кўп сотиб олинган — тушиш хавфи.':v<45?'Сотувчилар бироз кучли.':v>55?'Харидорлар бироз кучли.':'Харидор ва сотувчи тенг.'],macd:['MACD (4 соат)',(h,p)=>h>0?(h>=p?'Импульс юқорига ва кучаймоқда.':'Импульс юқорига, лекин сусаймоқда.'):(h<=p?'Импульс пастга ва кучаймоқда.':'Импульс пастга, лекин сусаймоқда.')],ma50:['MA50 (50 кунлик ўртача)',a=>a?'Нарх ўртачадан юқори — харидорлар устун.':'Нарх ўртачадан паст — сотувчилар устун.'],ma200:['MA200 (200 кунлик ўртача)',a=>a?'MA200 дан юқори — «буқа» бозори.':'MA200 дан паст — «айиқ» бозори.'],bb:['Bollinger',p=>p<.1?'Пастки чегарада — кўпинча қайтади.':p>.9?'Юқори чегарада — қизиб кетган.':'Канал ичида.'],atr:['Кунлик ҳаракат (ATR)',(a,pc)=>`Кунига ўртача ${pc} юради. Стопни бундан яқин қўйманг.`]},
+ bt:'Стратегия синови',btl:'Охирги 1 йилда шу қоидалар билан савдо қилганда нима бўларди (0,1% комиссия билан).',bst:{hold:'Сотиб олиб ушлаш',rsi:'RSI: 30 да ол, 70 да сот',ma:'MA50 × MA200 кесишмаси',trend:'Нарх MA50 дан юқорида ушлаш'},mdd:'энг катта тушиш',trs:'савдо',win:'ютуқ',
+ rk:'Хавф калькулятори',rkl:'Ҳар бир савдода депозитнинг 1–2% дан кўп хавф қилманг. Майдонлар кириш режасидан тўлдирилган.',r1:'Депозит ($)',r2:'Хавф (%)',r3:'Кириш нархи',r4:'Стоп-лосс',
+ ro:{loss:'Стоп ишласа зарар',size:'Позиция ҳажми',qty:'Танга миқдори',dist:'Стопгача масофа',tp2:'Мақсад 1:2',tp3:'Мақсад 1:3',cap:'Депозитдан ошди — стоп жуда яқин',bad:'Тўғри рақамларни киритинг'},
+ ai:'AI агент',ail:'Исталган савол — жонли маълумотни ўзи топади',phd:'Саволингизни ёзинг…',
+ chips:['Ҳозир нима қилиш керак — содда тушунтир','Шу ой нарх тушадими ёки кўтариладими?','ETH ва SOL ни солиштир','Ҳозир қайси танга энг кучли?','Бугунги муҳим янгиликлар','Стоп-лосс нима ва қаерга қўйилади?'],
+ hello:'Салом! Мен крипто AI агентман. Исталган танга, бозор, янгилик, атама ёки стратегия ҳақида сўранг — жонли маълумотни ўзим топиб, содда тилда тушунтираман.',noai:'AI чат бу ерда ишламаяпти. Саҳифани Claude ичида очинг.',aiErr:'Жавоб олиб бўлмади. Бироздан кейин қайта уриниб кўринг.',
+ disc:'<b>Бу молиявий маслаҳат эмас.</b> Сигналлар — олдиндан белгиланган қоидалар натижаси, кафолат эмас. Аниқ нархни ҳеч ким олдиндан билмайди. Ҳар доим стоп-лосс қўйинг ва йўқотишга тайёр бўлмаган пулни тикманг.',src:'Маълумот: Crypto.com / Binance (жонли нарх, шамлар), CoinGecko (1 йиллик тарих, фундаментал, бозор).',
+ load:'Маълумот юкланмоқда…',noMcp:'Бу саҳифа Claude ичида Crypto.com ва CoinGecko коннекторлари уланган ҳолда ишлайди.',
+ err:{server_not_connected:s=>`${s} уланмаган: claude.ai → Settings → Connectors.`,needs_reauth:s=>`${s} қайта уланишни сўраяпти: Settings → Connectors.`,not_in_manifest:s=>`${s} бу саҳифа учун рухсат этилмаган.`,approval_required:s=>`${s} учун рухсат керак — ↻ ни босинг.`,def:s=>`${s} дан маълумот келмади — ↻ ни босинг.`},
+ mc:'Бозор капитали',tmc:'Бутун бозор капитали',hist:'Тарих',med:'Энг эҳтимолий',r50:'10 тадан 5',r80:'10 тадан 8',bz:'Сотиб олиш зонаси'},
+ru:{title:'Крипто-аналитик',fut:'Прогноз будущего',futl:'Выберите любой день — робот скажет, какой будет цена в эту дату, вырастет она или упадёт.',fq:[[1,'Завтра'],[7,'1 неделя'],[30,'1 месяц'],[90,'3 месяца'],[180,'6 месяцев'],[365,'1 год'],[730,'2 года']],fmin:'Завтра',fmax:'Через 2 года',fon:(d,n)=>`${d} (через ${n} дн)`,fmed:'Самая вероятная цена',fr80:'8 случаев из 10',fr50:'5 случаев из 10',fup:'Вероятность роста',fdn:'Вероятность падения',fx2:'Цена вырастет вдвое',fhalf:'Цена упадёт вдвое',fwhy:(t)=>`Причина: общая оценка ${t}. Чем дальше срок, тем шире диапазон — неопределённость растёт.`,mon:'Карта на 12 месяцев',mrow:(m)=>`${m}-й мес`,dInst:'💻 Установить на компьютер',dOpen:'💻 Открыть приложение',dPerm:'🔔 Включить трей и уведомления',dShow:'Открыть окно',dNotV:(c,v,p)=>`${c}: сигнал изменился — ${v} (цена ${p})`,dNotZ:(c,p,z,s)=>`${c} вошёл в зону покупки: ${p} (зона ${z}, стоп ${s})`,fab:'AI-агент',hai:'AI-агент',ask:'Спросить AI-агента об этой монете',nav:{signal:'Сигнал',future:'Будущее',live:'Онлайн',chart:'График',forecast:'Прогноз',factors:'Факторы',ta:'Техника',backtest:'Бэктест',risk:'Риск'},w:{hi:'Макс 24ч',lo:'Мин 24ч',vol:'Объём 24ч',mc:'Капитализация',rk:'Место'},tool:{analyze_coin:'анализирую',get_market_data:'получаю рыночные данные',get_coin_info:'получаю данные о проекте',get_news:'ищу новости',get_market_overview:'смотрю общий рынок',get_live_price:'получаю живую цену',risk_calculator:'считаю риск',open_coin:'открываю монету'},lch:'Живой график',tfL:{'1m':'1 мин','5m':'5 мин','15m':'15 мин'},
+ ldir:(d,ch,min)=>d>0?`↗️ Цена сейчас идёт ВВЕРХ (за последние ${min} мин ${ch})`:d<0?`↘️ Цена сейчас идёт ВНИЗ (за последние ${min} мин ${ch})`:`↔️ Цена сейчас стоит на месте (за последние ${min} мин ${ch})`,
+ lwin:(ch,h)=>`За период графика: ${ch} · ${h}`,lhi:'макс',llo:'мин',
+ cH:{up:'Вывод: цена скорее ВЫРАСТЕТ',down:'Вывод: цена скорее УПАДЁТ',side:'Вывод: явного направления нет — возможно боковое движение'},
+ cWhy:'Причины:',cBut:'Но против этого:',cProb:(p)=>`Вероятность роста за месяц — ${p}, падения — ${100-parseInt(p)}%.`,
+ cWatch:(r,s)=>`Что смотреть: если цена поднимется выше ${r} — рост усилится. Если опустится ниже ${s} — падение может продолжиться.`,
+ rs:{aboveMa200:'Цена выше 200-дневной средней — долгий тренд сильный',belowMa200:'Цена ниже 200-дневной средней — долгий тренд слабый',aboveMa50:'Цена выше 50-дневной средней — покупатели сильнее',belowMa50:'Цена ниже 50-дневной средней — продавцы сильнее',golden:'MA50 выше MA200 («золотой крест»)',death:'MA50 ниже MA200 («крест смерти»)',macdUp:'Краткосрочный импульс вверх',macdDown:'Краткосрочный импульс вниз',rsiLow:'RSI ниже 30 — перепроданность, возможен отскок',rsiHigh:'RSI выше 70 — перегрев, возможна коррекция',rsiMidU:'RSI выше 50 — покупатели немного сильнее',rsiMidD:'RSI ниже 50 — продавцы немного сильнее',bbLow:'Цена у нижней полосы Боллинджера — часто отскакивает',bbHigh:'Цена у верхней полосы Боллинджера — перегрев'},
+ rf:{rank:(v,u)=>u?`#${v} по капитализации — крупный, надёжный проект`:`#${v} по капитализации — небольшой проект, рискованнее`,liq:(v,u)=>u?`Большой объём торгов (${v}) — легко купить и продать`:`Малый объём торгов (${v}) — цена может резко прыгать`,supply:(v,u)=>v==null?'Нет лимита монет — новые монеты будут выпускаться':u?`Выпущено ${v} монет — новой эмиссии мало`:`Выпущено лишь ${v} монет — впереди много новых`,fdv:(v,u)=>u?'Будущая эмиссия мало давит на цену':'Впереди большая эмиссия — давление на цену',drawdown:(v,u)=>u?`Цена близко к годовому максимуму (${v})`:`Цена на ${v} ниже годового максимума — доверие ослабло`,mcap24:(v,u)=>u?`Весь крипторынок вырос за 24 ч (${v})`:`Весь крипторынок упал за 24 ч (${v})`,dom:(v,u,btc)=>btc?(u?`Деньги идут в Bitcoin (доля ${v})`:`Доля Bitcoin ${v}`):(u?`Доля Bitcoin низкая (${v}) — хорошо для альткоинов`:`Доля Bitcoin высокая (${v}) — альткоины слабее`),volRegime:(v,u)=>u?'Рынок спокойный — волатильность ниже обычной':`Рынок нервный — волатильность в ${v} раза выше обычной`,mom30:(v,u)=>u?`За 30 дней вырос на ${v}`:`За 30 дней упал на ${v}`},live:'ОНЛАЙН',sec:'с назад',sub:'Технический + фундаментальный + рыночный анализ · чёткий план входа · AI-помощник',now:'Текущая цена',d1:'24 ч',d7:'7 дн',d30:'30 дн',d365:'1 год',upd:'Обновлено',
+ st:{buy:'✅ Сигнал на покупку',wait:'⏳ Ждите',avoid:'⛔ Сейчас не входить'},
+ head:{buy:z=>`Цена в зоне ${z} — условия входа выполнены`,wait:z=>`Покупка при достижении ${z}`,waitIn:z=>`Цена в зоне (${z}), но условия выполнены не все`,avoid:z=>`Нисходящий тренд. Точка наблюдения: ${z}`},
+ why:{buy:(n,p)=>`Все условия плана «${n}» выполнены. Вероятность дойти до цели раньше стопа — ${p}.`,wait:(n,d,ok,all)=>`План «${n}»: до зоны входа ${d}, условий ${ok}/${all}. Время входа — когда цена дойдёт до зоны и условия выполнятся.`,waitIn:(n,ok,all)=>`План «${n}»: выполнено ${ok}/${all} условий. Дождитесь остальных.`,avoid:()=>'Общая оценка отрицательная, ни один план входа не готов. Покупать в спешке на падении — самая частая ошибка.'},
+ zone:'Точка покупки',stop:'Стоп-лосс',t1:'Цель 1',t2:'Цель 2',rr:'Прибыль/риск',ph:'Дойти до цели',days:'дн',away:'до зоны',inzone:'в зоне',
+ setup:{pullback:'Покупка от поддержки',trend:'Вход по тренду',oversold:'Покупка на перепроданности'},
+ cond:{nearSup:'Цена у поддержки',rsiBelow45:'RSI ниже 45',notDown:'Долгий тренд не вниз',macdTurn:'Импульс разворачивается вверх',aboveMa50:'Цена выше MA50',ma50AboveMa200:'MA50 выше MA200',macdUp:'MACD положительный',rsi45to70:'RSI 45–70',rsiBelow30:'RSI ниже 30',bbLow:'Цена у нижней полосы Боллинджера'},
+ altL:'Другие планы:',
+ hzL:{7:'1 неделя',30:'1 месяц',60:'2 месяца',90:'3 месяца',365:'1 год'},
+ fct:'Прогноз простыми словами',fcl:'Робот объединил технические, фундаментальные и рыночные факторы и проверил 4 000 возможных путей цены. Для каждого срока — чёткий вывод: вырастет или упадёт и насколько.',
+ storyT:{7:'Эта неделя',30:'Этот месяц',60:'За 2 месяца',90:'За 3 месяца',365:'За год'},
+ from:(a,b)=>`с ${a} по ${b}`,
+ call:{up:(p,ch)=>`📈 ВЫРАСТЕТ: цена поднимется до ~${p} (${ch})`,down:(p,ch)=>`📉 УПАДЁТ: цена опустится до ~${p} (${ch})`,flat:(p,ch)=>`↔️ ПОЧТИ НЕ ИЗМЕНИТСЯ: цена останется около ~${p} (${ch})`},conf:c=>`Уверенность робота: ${c}`,story:(lo,hi)=>`В 8 случаях из 10 цена будет между ${lo} и ${hi}.`,fcHead:'Прогноз робота',
+ lean:p=>p>=.6?`📈 Скорее вырастет (${p100(p)})`:p>=.53?`↗️ Немного склоняется вверх (${p100(p)})`:p>.47?`↔️ Поровну: направление неизвестно (${p100(p)})`:p>.4?`↘️ Немного склоняется вниз (рост ${p100(p)})`:`📉 Скорее упадёт (рост ${p100(p)})`,
+ rngL:'Диапазон 80% · жёлтая — текущая цена · белая — самая вероятная',
+ calib:(r80,a80,k)=>`Проверка модели: за прошлый год 30-дневный диапазон «8 из 10» сработал в ${r80} случаев${k>1.02?`. Поэтому диапазоны расширены в ${k.toFixed(2)} раза — теперь ${a80}`:''}. Прогноз — статистическая оценка: новости и крупные игроки могут его изменить.`,
+ fac:'Анализ факторов',facl:'Три стороны: технический (график), фундаментальный (сам проект) и общий рынок. Каждый оценивается от −100 до +100.',
+ tot:'Общая оценка',totT:s=>s>=35?'Позитивно: большинство факторов за рост':s>=10?'Слегка позитивно':s>-10?'Нейтрально: факторы смешанные':s>-35?'Слегка негативно':'Негативно: большинство факторов за падение',totX:(t,f,m)=>`Технический ${t} · Фундаментальный ${f} · Рынок ${m}. Общая = 55% тех. + 25% фунд. + 20% рынок.`,
+ fxN:{tech:'Технический',fund:'Фундаментальный',mkt:'Рынок'},
+ fxP:{trend:'Долгий тренд',ma:'MA50 / MA200',macd:'Импульс (MACD 4ч)',rsi:'RSI (14 дн)',bb:'Положение в Боллинджере',rank:'Место по капитализации',liq:'Ликвидность (объём / капитал)',supply:'Выпущено монет (от максимума)',fdv:'Полная эмиссия / капитал',drawdown:'От годового максимума',mcap24:'Весь рынок за 24 ч',dom:'Доля Bitcoin',volRegime:'Волатильность (сейчас / обычно)',mom30:'Импульс за 30 дней'},
+ fxH:{rank:'Выше место — надёжнее проект',liq:'Больше торгов — легче купить и продать',supply:'Близко к максимуму — мало новых монет',fdv:'Около 1 — меньше риск «размытия»',drawdown:'Насколько подешевел от пика',mcap24:'Настроение всего рынка',dom:'Высокая доля — деньги ушли в Bitcoin',volRegime:'Больше 1 — рынок нервный',mom30:'Движение за последний месяц'},
+ noMax:'без лимита',trd:{up:'вверх',down:'вниз',side:'неясен'},
+ news:'Новости',newsl:'Заголовки как есть, через CoinGecko. Читайте и оценивайте сами.',noNews:'Новостей не найдено.',ago:{m:'мин',h:'ч',d:'дн'},
+ ta:'Технические индикаторы',tal:'Что говорит каждый индикатор — простыми словами.',lv:'Ключевые уровни цены',res:'Сопротивление',sup:'Поддержка',nowL:'Сейчас',
+ ind:{rsi:['RSI (14 дн)',v=>v<30?'Сильно перепродан — часто бывает отскок.':v>70?'Сильно перекуплен — риск падения.':v<45?'Продавцы немного сильнее.':v>55?'Покупатели немного сильнее.':'Силы равны.'],macd:['MACD (4 ч)',(h,p)=>h>0?(h>=p?'Импульс вверх и растёт.':'Импульс вверх, но слабеет.'):(h<=p?'Импульс вниз и растёт.':'Импульс вниз, но слабеет.')],ma50:['MA50 (50 дней)',a=>a?'Цена выше средней — покупатели сильнее.':'Цена ниже средней — продавцы сильнее.'],ma200:['MA200 (200 дней)',a=>a?'Выше MA200 — «бычий» рынок.':'Ниже MA200 — «медвежий» рынок.'],bb:['Боллинджер',p=>p<.1?'У нижней границы — часто отскакивает.':p>.9?'У верхней границы — перегрев.':'Внутри канала.'],atr:['Дневной ход (ATR)',(a,pc)=>`В среднем ходит на ${pc} в день. Не ставьте стоп ближе.`]},
+ bt:'Проверка стратегий',btl:'Что было бы за последний год при торговле по этим правилам (комиссия 0,1%).',bst:{hold:'Купить и держать',rsi:'RSI: купить на 30, продать на 70',ma:'Пересечение MA50 × MA200',trend:'Держать, пока цена выше MA50'},mdd:'макс. просадка',trs:'сделок',win:'прибыльных',
+ rk:'Калькулятор риска',rkl:'Не рискуйте больше 1–2% депозита в сделке. Поля заполнены из плана входа.',r1:'Депозит ($)',r2:'Риск (%)',r3:'Цена входа',r4:'Стоп-лосс',
+ ro:{loss:'Убыток при стопе',size:'Объём позиции',qty:'Количество монет',dist:'До стопа',tp2:'Цель 1:2',tp3:'Цель 1:3',cap:'Больше депозита — стоп слишком близко',bad:'Введите корректные числа'},
+ ai:'AI-агент',ail:'Любой вопрос — сам находит живые данные',phd:'Напишите вопрос…',
+ chips:['Что делать сейчас — объясни просто','В этом месяце цена упадёт или вырастет?','Сравни ETH и SOL','Какая монета сейчас сильнее всех?','Главные новости сегодня','Что такое стоп-лосс и куда его ставить?'],
+ hello:'Привет! Я крипто AI-агент. Спросите о любой монете, рынке, новостях, терминах или стратегии — сам найду живые данные и объясню простыми словами.',noai:'AI-чат здесь недоступен. Откройте страницу в Claude.',aiErr:'Не удалось получить ответ. Попробуйте позже.',
+ disc:'<b>Это не финансовый совет.</b> Сигналы — результат заранее заданных правил, не гарантия. Точную цену заранее не знает никто. Всегда ставьте стоп-лосс и не вкладывайте деньги, которые не готовы потерять.',src:'Данные: Crypto.com / Binance (живая цена, свечи), CoinGecko (история за год, фундаментал, рынок).',
+ load:'Загрузка данных…',noMcp:'Страница работает внутри Claude с подключёнными коннекторами Crypto.com и CoinGecko.',
+ err:{server_not_connected:s=>`${s} не подключён: claude.ai → Settings → Connectors.`,needs_reauth:s=>`${s} требует переподключения: Settings → Connectors.`,not_in_manifest:s=>`${s} не разрешён для этой страницы.`,approval_required:s=>`Нужно разрешение для ${s} — нажмите ↻.`,def:s=>`Нет данных от ${s} — нажмите ↻.`},
+ mc:'Капитализация',tmc:'Капитализация рынка',hist:'История',med:'Самая вероятная',r50:'5 из 10',r80:'8 из 10',bz:'Зона покупки'},
+en:{title:'Crypto analyst',fut:'Future forecast',futl:'Pick any day — the robot tells you what the price is likely to be on that date, and whether it rises or falls.',fq:[[1,'Tomorrow'],[7,'1 week'],[30,'1 month'],[90,'3 months'],[180,'6 months'],[365,'1 year'],[730,'2 years']],fmin:'Tomorrow',fmax:'In 2 years',fon:(d,n)=>`${d} (in ${n} days)`,fmed:'Most likely price',fr80:'8 cases in 10',fr50:'5 cases in 10',fup:'Chance of rising',fdn:'Chance of falling',fx2:'Price doubles',fhalf:'Price halves',fwhy:(t)=>`Why: overall score ${t}. The further out, the wider the range — uncertainty grows.`,mon:'12-month roadmap',mrow:(m)=>`Month ${m}`,dInst:'💻 Install on computer',dOpen:'💻 Open app',dPerm:'🔔 Turn on tray and notifications',dShow:'Show window',dNotV:(c,v,p)=>`${c}: signal changed — ${v} (price ${p})`,dNotZ:(c,p,z,s)=>`${c} entered the buy zone: ${p} (zone ${z}, stop ${s})`,fab:'AI agent',hai:'AI agent',ask:'Ask the AI agent about this coin',nav:{signal:'Signal',future:'Future',live:'Live',chart:'Chart',forecast:'Forecast',factors:'Factors',ta:'Technical',backtest:'Backtest',risk:'Risk'},w:{hi:'24h high',lo:'24h low',vol:'24h volume',mc:'Market cap',rk:'Rank'},tool:{analyze_coin:'analysing',get_market_data:'fetching market data',get_coin_info:'fetching project info',get_news:'searching news',get_market_overview:'checking the whole market',get_live_price:'fetching live price',risk_calculator:'calculating risk',open_coin:'opening coin'},lch:'Live chart',tfL:{'1m':'1 min','5m':'5 min','15m':'15 min'},
+ ldir:(d,ch,min)=>d>0?`↗️ Price is moving UP right now (last ${min} min ${ch})`:d<0?`↘️ Price is moving DOWN right now (last ${min} min ${ch})`:`↔️ Price is flat right now (last ${min} min ${ch})`,
+ lwin:(ch,h)=>`Over the chart window: ${ch} · ${h}`,lhi:'high',llo:'low',
+ cH:{up:'Conclusion: the price is more likely to RISE',down:'Conclusion: the price is more likely to FALL',side:'Conclusion: no clear direction — sideways movement is likely'},
+ cWhy:'Why:',cBut:'But on the other side:',cProb:(p)=>`Chance of rising within a month — ${p}, of falling — ${100-parseInt(p)}%.`,
+ cWatch:(r,s)=>`What to watch: if price breaks above ${r}, the rise strengthens. If it drops below ${s}, the fall may continue.`,
+ rs:{aboveMa200:'Price is above the 200-day average — long trend is strong',belowMa200:'Price is below the 200-day average — long trend is weak',aboveMa50:'Price is above the 50-day average — buyers are stronger',belowMa50:'Price is below the 50-day average — sellers are stronger',golden:'MA50 above MA200 ("golden cross")',death:'MA50 below MA200 ("death cross")',macdUp:'Short-term momentum is up',macdDown:'Short-term momentum is down',rsiLow:'RSI below 30 — oversold, a bounce is possible',rsiHigh:'RSI above 70 — overheated, a pullback is possible',rsiMidU:'RSI above 50 — buyers slightly stronger',rsiMidD:'RSI below 50 — sellers slightly stronger',bbLow:'Price at the lower Bollinger band — often bounces',bbHigh:'Price at the upper Bollinger band — overheated'},
+ rf:{rank:(v,u)=>u?`Rank #${v} by market cap — large, established project`:`Rank #${v} by market cap — smaller project, riskier`,liq:(v,u)=>u?`High trading volume (${v}) — easy to buy and sell`:`Low trading volume (${v}) — price can jump sharply`,supply:(v,u)=>v==null?'No supply cap — new coins keep coming':u?`${v} of coins already issued — little new supply`:`Only ${v} of coins issued — lots of new supply ahead`,fdv:(v,u)=>u?'Future issuance puts little pressure on price':'Large future issuance — pressure on price',drawdown:(v,u)=>u?`Price is near its 1-year high (${v})`:`Price is ${v} below its 1-year high — confidence is weaker`,mcap24:(v,u)=>u?`The whole crypto market rose in 24h (${v})`:`The whole crypto market fell in 24h (${v})`,dom:(v,u,btc)=>btc?(u?`Money is flowing into Bitcoin (share ${v})`:`Bitcoin share ${v}`):(u?`Bitcoin share is low (${v}) — good for altcoins`:`Bitcoin share is high (${v}) — altcoins are weaker`),volRegime:(v,u)=>u?'The market is calm — volatility below normal':`The market is nervous — volatility ${v} above normal`,mom30:(v,u)=>u?`Up ${v} over the last 30 days`:`Down ${v} over the last 30 days`},live:'LIVE',sec:'s ago',sub:'Technical + fundamental + market analysis · clear entry plan · AI assistant',now:'Current price',d1:'24h',d7:'7d',d30:'30d',d365:'1y',upd:'Updated',
+ st:{buy:'✅ Buy signal',wait:'⏳ Wait',avoid:'⛔ Stay out for now'},
+ head:{buy:z=>`Price is in ${z} — entry conditions met`,wait:z=>`Buy when price reaches ${z}`,waitIn:z=>`Price is in the zone (${z}) but not all conditions are met`,avoid:z=>`Downtrend. Level to watch: ${z}`},
+ why:{buy:(n,p)=>`Every condition of the "${n}" plan is met. Chance of hitting the target before the stop: ${p}.`,wait:(n,d,ok,all)=>`"${n}" plan: the entry zone is ${d} away, conditions ${ok}/${all}. Entry time is when price reaches the zone and the conditions are met.`,waitIn:(n,ok,all)=>`"${n}" plan: ${ok}/${all} conditions met. Wait for the rest.`,avoid:()=>'The overall score is negative and no entry plan is ready. Rushing to buy into a fall is the most common mistake.'},
+ zone:'Buy point',stop:'Stop-loss',t1:'Target 1',t2:'Target 2',rr:'Reward/risk',ph:'Reach target',days:'d',away:'away',inzone:'in zone',
+ setup:{pullback:'Buy at support',trend:'Trend entry',oversold:'Oversold bounce'},
+ cond:{nearSup:'Price near support',rsiBelow45:'RSI below 45',notDown:'Long trend not down',macdTurn:'Momentum turning up',aboveMa50:'Price above MA50',ma50AboveMa200:'MA50 above MA200',macdUp:'MACD positive',rsi45to70:'RSI 45–70',rsiBelow30:'RSI below 30',bbLow:'Price at lower Bollinger band'},
+ altL:'Other plans:',
+ hzL:{7:'1 week',30:'1 month',60:'2 months',90:'3 months',365:'1 year'},
+ fct:'Forecast in plain words',fcl:'The robot combined technical, fundamental and market factors and tested 4,000 possible price paths. For each period — a clear call: up or down, and by how much.',
+ storyT:{7:'This week',30:'This month',60:'Within 2 months',90:'Within 3 months',365:'Within a year'},
+ from:(a,b)=>`${a} – ${b}`,
+ call:{up:(p,ch)=>`📈 WILL RISE: price goes up to ~${p} (${ch})`,down:(p,ch)=>`📉 WILL FALL: price drops to ~${p} (${ch})`,flat:(p,ch)=>`↔️ ALMOST NO CHANGE: price stays near ~${p} (${ch})`},conf:c=>`Robot confidence: ${c}`,story:(lo,hi)=>`In 8 cases out of 10 the price will be between ${lo} and ${hi}.`,fcHead:'Robot forecast',
+ lean:p=>p>=.6?`📈 More likely to rise (${p100(p)})`:p>=.53?`↗️ Leaning slightly up (${p100(p)})`:p>.47?`↔️ Even: direction unknown (${p100(p)})`:p>.4?`↘️ Leaning slightly down (rise ${p100(p)})`:`📉 More likely to fall (rise ${p100(p)})`,
+ rngL:'80% range · yellow — current price · white — most likely',
+ calib:(r80,a80,k)=>`Model check: over the past year the 30-day "8 out of 10" range was right ${r80} of the time${k>1.02?`, so ranges were widened ${k.toFixed(2)}× — now ${a80}`:''}. It is a statistical estimate: news and large players can change it.`,
+ fac:'Factor analysis',facl:'Three sides: technical (the chart), fundamental (the project itself) and the overall market. Each is scored from −100 to +100.',
+ tot:'Overall score',totT:s=>s>=35?'Positive: most factors point up':s>=10?'Slightly positive':s>-10?'Neutral: factors are mixed':s>-35?'Slightly negative':'Negative: most factors point down',totX:(t,f,m)=>`Technical ${t} · Fundamental ${f} · Market ${m}. Overall = 55% technical + 25% fundamental + 20% market.`,
+ fxN:{tech:'Technical',fund:'Fundamental',mkt:'Market'},
+ fxP:{trend:'Long trend',ma:'MA50 / MA200',macd:'Momentum (MACD 4h)',rsi:'RSI (14d)',bb:'Bollinger position',rank:'Market-cap rank',liq:'Liquidity (volume / cap)',supply:'Coins issued (of max)',fdv:'Fully diluted / market cap',drawdown:'From 1-year high',mcap24:'Whole market, 24h',dom:'Bitcoin dominance',volRegime:'Volatility (now / usual)',mom30:'30-day momentum'},
+ fxH:{rank:'Higher rank — more established',liq:'More trading — easier to buy and sell',supply:'Near max — few new coins',fdv:'Near 1 — little dilution risk',drawdown:'How far below the peak',mcap24:'Mood of the whole market',dom:'High share — money hiding in Bitcoin',volRegime:'Above 1 — market is nervous',mom30:'Move over the last month'},
+ noMax:'no cap',trd:{up:'up',down:'down',side:'unclear'},
+ news:'News',newsl:'Headlines as published, via CoinGecko. Read and judge for yourself.',noNews:'No news found.',ago:{m:'min',h:'h',d:'d'},
+ ta:'Technical indicators',tal:'What each indicator says, in plain words.',lv:'Key price levels',res:'Resistance',sup:'Support',nowL:'Now',
+ ind:{rsi:['RSI (14d)',v=>v<30?'Heavily oversold — bounces are common.':v>70?'Heavily overbought — pullback risk.':v<45?'Sellers slightly stronger.':v>55?'Buyers slightly stronger.':'Balanced.'],macd:['MACD (4h)',(h,p)=>h>0?(h>=p?'Momentum up and growing.':'Momentum up but fading.'):(h<=p?'Momentum down and growing.':'Momentum down but fading.')],ma50:['MA50 (50-day)',a=>a?'Above the average — buyers lead.':'Below the average — sellers lead.'],ma200:['MA200 (200-day)',a=>a?'Above MA200 — bull market.':'Below MA200 — bear market.'],bb:['Bollinger',p=>p<.1?'At the lower band — often bounces.':p>.9?'At the upper band — overheated.':'Inside the channel.'],atr:['Daily range (ATR)',(a,pc)=>`Moves about ${pc} a day. Don't set a stop closer than that.`]},
+ bt:'Strategy test',btl:'What trading these rules over the last year would have done (0.1% fee).',bst:{hold:'Buy and hold',rsi:'RSI: buy at 30, sell at 70',ma:'MA50 × MA200 crossover',trend:'Hold while above MA50'},mdd:'max drawdown',trs:'trades',win:'won',
+ rk:'Risk calculator',rkl:'Never risk more than 1–2% of your deposit per trade. Fields are filled from the entry plan.',r1:'Deposit ($)',r2:'Risk (%)',r3:'Entry price',r4:'Stop-loss',
+ ro:{loss:'Loss if stopped',size:'Position size',qty:'Coins',dist:'To stop',tp2:'Target 1:2',tp3:'Target 1:3',cap:'Exceeds deposit — stop too close',bad:'Enter valid numbers'},
+ ai:'AI agent',ail:'Ask anything — it fetches live data itself',phd:'Type your question…',
+ chips:['What should I do now — explain simply','Will the price fall or rise this month?','Compare ETH and SOL','Which coin is strongest right now?','Key news today','What is a stop-loss and where to put it?'],
+ hello:'Hi! I am a crypto AI agent. Ask about any coin, the market, news, terms or strategy — I fetch live data myself and explain it simply.',noai:'AI chat is not available here. Open the page inside Claude.',aiErr:'Could not get an answer. Try again shortly.',
+ disc:'<b>This is not financial advice.</b> Signals come from fixed rules and are not guarantees. Nobody knows the exact future price. Always use a stop-loss and never risk money you cannot afford to lose.',src:'Data: Crypto.com / Binance (live price, candles), CoinGecko (1-year history, fundamentals, market).',
+ load:'Loading data…',noMcp:'This page works inside Claude with the Crypto.com and CoinGecko connectors connected.',
+ err:{server_not_connected:s=>`${s} is not connected: claude.ai → Settings → Connectors.`,needs_reauth:s=>`${s} needs reconnecting: Settings → Connectors.`,not_in_manifest:s=>`${s} is not allowed for this page.`,approval_required:s=>`${s} needs approval — press ↻.`,def:s=>`No data from ${s} — press ↻.`},
+ mc:'Market cap',tmc:'Total market cap',hist:'History',med:'Most likely',r50:'5 in 10',r80:'8 in 10',bz:'Buy zone'}
+};
+let L='uz';try{L=localStorage.getItem('cr-lang')||'uz'}catch(e){}
+if(!T[L])L='uz';
+let coin='BTC';try{coin=localStorage.getItem('cr-coin')||'BTC'}catch(e){}
+if(!COINS.some(c=>c[0]===coin))coin='BTC';
+const LV={tf:'1m',c:[],ticks:[],un:null,disp:null,anim:0};
+let hz=30,S=null,mcp=null,sample=null,chatLog=[],busy=false,MK={},GL=null,loadSeq=0;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const t=()=>T[L];
+const loc={uz:'ru-RU',ru:'ru-RU',en:'en-US'};
+const p100=p=>Math.round(p*100)+'%';
+const fp=x=>{if(x==null||!isFinite(x))return'—';const a=Math.abs(x),d=a>=1000?0:a>=10?2:a>=1?3:a>=.01?4:6;return'$'+x.toLocaleString(loc[L],{minimumFractionDigits:d,maximumFractionDigits:d})};
+const fpc=(x,s=true)=>{if(x==null||!isFinite(x))return'—';const r=Math.round(x*1000)/10;return(s&&r>0?'+':'')+(r===0?0:r).toLocaleString(loc[L],{maximumFractionDigits:1})+'%'};
+const big=x=>x==null?'—':x>=1e12?'$'+(x/1e12).toFixed(2)+'T':x>=1e9?'$'+(x/1e9).toFixed(2)+'B':'$'+(x/1e6).toFixed(0)+'M';
+const cls=x=>x>0?'up':x<0?'dn':'';
+const sc=s=>s>=10?'up':s<=-10?'dn':'mid';
+const dstr=d=>L==='en'?`${MON.en[d.getMonth()]} ${d.getDate()}`:`${d.getDate()}-${MON[L][d.getMonth()]}`.replace(/^(\d+)-/,L==='ru'?'$1 ':'$1-');
+function setStatus(m){const s=$('status');s.textContent=m||'';s.style.display=m?'block':'none'}
+
+/* 3D coin */
+function coinFaces(sym){const el=$('coin3d');if(!el)return;el.innerHTML=Array.from({length:13},(_,i)=>`<div class="e" style="transform:translateZ(${i-6}px);filter:brightness(${.55+i*.03})"></div>`).join('')+`<div class="f">${sym}</div><div class="b">${sym}</div>`}
+
+/* static text */
+function texts(){
+  const x=t();document.documentElement.lang=L;
+  $('t-title').firstChild.textContent=x.title;$('t-sub').textContent=x.sub;
+  for(const k of['now','fct','fcl','fac','facl','news','newsl','ta','tal','lv','bt','btl','rk','rkl','r1','r2','r3','r4','ai','ail','src'])$('t-'+k).textContent=x[k];
+  $('t-disc').innerHTML=x.disc;$('cq').placeholder=x.phd;
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===L));
+  $('t-fut').textContent=x.fut;$('t-futl').textContent=x.futl;$('t-mon').textContent=x.mon;$('fmin').textContent=x.fmin;$('fmax').textContent=x.fmax;
+  $('fq').innerHTML=x.fq.map(([d,l])=>`<button data-d="${d}" aria-pressed="${+$('fday').value===d}">${l}</button>`).join('');
+  $('t-lch').textContent=x.lch;$('t-fab').textContent=x.fab;$('t-hai').textContent=x.hai;$('t-ask').textContent=x.ask;
+  $('snav').innerHTML=Object.entries(x.nav).map(([k,v])=>`<button data-s="${k}">${v}</button>`).join('');
+  $('ltf').innerHTML=['1m','5m','15m'].map(f=>`<button data-f="${f}" aria-pressed="${f===LV.tf}">${x.tfL[f]}</button>`).join('');
+  $('hz').innerHTML=HZ.map(h=>`<button data-h="${h}" aria-pressed="${h===hz}">${x.hzL[h]}</button>`).join('');
+  $('chips').innerHTML=x.chips.map(c=>`<button type="button">${esc(c)}</button>`).join('');
+  if(!chatLog.length)$('msgs').innerHTML=`<div class="m a">${esc(sample===false?x.noai:x.hello)}</div>`;
+  coinsBar();
+}
+function coinsBar(){
+  $('coins').innerHTML=COINS.map(([s,id])=>{const m=MK[id],c=m?m.priceChangePercentage24h/100:null;return`<button data-c="${s}" aria-pressed="${s===coin}">${s}<small class="${cls(c)}">${c==null?'&nbsp;':esc(fpc(c))}</small></button>`}).join('');
+}
+
+/* data */
+function parse(res){
+  let p=res&&res.payload;
+  if(typeof p==='string'){const i=p.indexOf('{');if(i>=0){try{p=JSON.parse(p.slice(i))}catch(e){}}}
+  if(p&&typeof p==='object'&&p.content&&!p.data&&!p.prices&&!p.coins&&!p.articles){const tx=(p.content.find(b=>b.type==='text')||{}).text;if(tx){try{p=JSON.parse(tx.slice(tx.indexOf('{')))}catch(e){}}}
+  return p;
+}
+async function call(server,tool,input,stale){
+  const r=await mcp.callTool(server,tool,input,{cache:{staleTime:stale,gcTime:Math.max(stale,600000)}});
+  return {p:parse(r),at:r.cache?r.cache.storedAt:Date.now()};
+}
+const candles=p=>(p&&p.data||[]).map(x=>({t:Date.parse(x.timestamp),o:+x.open,h:+x.high,l:+x.low,c:+x.close})).filter(x=>isFinite(x.c)).sort((a,b)=>a.t-b.t);
+const errMsg=(e,s)=>(t().err[e&&e.code]||t().err.def)(s);
+
+/* compute full analysis for any coin (used by the page and by the AI agent) */
+async function compute(sym,id,force){
+  const ins=sym+'_USDT',k=force?1000:0,inList=COINS.some(c=>c[1]===id);
+  const r=await Promise.allSettled([
+    call('Crypto.com','get_ticker',{instrument_name:ins},k||30000),
+    call('Crypto.com','get_candlestick',{instrument_name:ins,timeframe:'1D'},k||300000),
+    call('Crypto.com','get_candlestick',{instrument_name:ins,timeframe:'4h'},k||300000),
+    call('CoinGecko','get-coin-market-chart',{id,days:'365'},k||3600000),
+    call('CoinGecko','get-coin-markets',{ids:inList?COINS.map(c=>c[1]):[id]},k||300000),
+    call('CoinGecko','get-global-market',{},k||300000),
+    call('CoinGecko','get-crypto-news',{coinId:id,limit:6},k||900000)
+  ]);
+  const srv=i=>i<3?'Crypto.com':'CoinGecko';
+  const errs=[...new Set(r.map((x,i)=>x.status==='rejected'?errMsg(x.reason,srv(i)):null).filter(Boolean))];
+  if(r[1].status==='rejected'||r[3].status==='rejected')throw{errs,fatal:r[1].status==='rejected'?'crypto':'gecko'};
+  const tk=r[0].status==='fulfilled'?r[0].value.p:null,tkd=tk&&(tk.data?(Array.isArray(tk.data)?tk.data[0]:tk.data):tk);
+  const daily=candles(r[1].value.p),h4=r[2].status==='fulfilled'?candles(r[2].value.p):daily;
+  const cg=r[3].value.p||{},lc=(cg.prices||[]).map(Number).filter(isFinite);
+  if(daily.length<15||lc.length<30)throw{errs:[t().err.def(daily.length<15?'Crypto.com':'CoinGecko')],fatal:'short'};
+  const mk={};if(r[4].status==='fulfilled')((r[4].value.p||{}).coins||[]).forEach(c=>mk[c.id]=c);
+  if(inList&&Object.keys(mk).length){MK=mk;coinsBar()}
+  const gl=r[5].status==='fulfilled'?r[5].value.p:GL;if(gl)GL=gl;
+  const news=r[6].status==='fulfilled'?((r[6].value.p||{}).articles||[]):null;
+  const step=(cg.endTs-cg.startTs)/864e5/(lc.length-1)||365/(lc.length-1);
+  const price=tkd&&isFinite(+tkd.last)?+tkd.last:daily[daily.length-1].c;
+  const m=mk[id]||MK[id];
+  const d1=tkd&&isFinite(+tkd.change)?+tkd.change:(m?m.priceChangePercentage24h/100:null);
+  const long={c:lc,step,startTs:cg.startTs,endTs:cg.endTs};
+  const A=Engine.analyze({daily,h4,long,price});
+  const cal=Engine.calibrate(long),kf=cal?cal.k:1;
+  const P=Engine.plan(A);
+  P.setups.forEach(q=>{const e=(q.zone[0]+q.zone[1])/2;q.entry=e;q.hp=Engine.hitProb(A,e,q.stop,q.t1,kf)});
+  const best=pickBest(P.setups);
+  const fund=Engine.fundamentals(m,long),mkt=Engine.market(gl,A,sym);
+  const total=Math.round(.55*A.score+.25*(fund?fund.score:0)+.2*mkt.score);
+  const F=Engine.forecast(A,HZ.concat(730),3000,11,kf,total/100);
+  const B=['hold','rsi','ma','trend'].map(q=>[q,Engine.backtest({c:lc.concat(price),step},q)]);
+  return {tkd,sym,id,price,d1,daily,h4,long,A,F,P,best,fund,mkt,total,verdict:verdictOf(best,total),cal,news,B,m,errs,hasTick:!!tkd,
+    at:Math.max(...r.filter(x=>x.status==='fulfilled').slice(0,4).map(x=>x.value.at))};
+}
+async function load(force){
+  if(!mcp)return;
+  const seq=++loadSeq,sym=coin,id=COINS.find(c=>c[0]===sym)[1];
+  setStatus('');if(!S||S.sym!==sym){$('stitle').textContent=t().load;$('badge').textContent='…'}
+  let R;
+  try{R=await compute(sym,id,force)}catch(e){if(seq===loadSeq){setStatus((e.errs||[]).join(' ')||t().err.def('Crypto.com'));$('stitle').textContent='—'}return}
+  if(seq!==loadSeq)return;
+  setStatus(R.errs.join(' '));
+  S=R;
+  $('rent').value=+S.best.entry.toPrecision(6);$('rstop').value=+S.best.stop.toPrecision(6);
+  fullAt=Date.now();if(S.hasTick)lastTick=Date.now();
+  render();
+  if(!unwatch||S.sym!==liveSym){liveSym=S.sym;startLive();watchCandles()}
+}
+let liveSym=null;
+
+/* live: ticker every 30s, light recompute; full reload every 5 min */
+let unwatch=null,lastTick=0,fullAt=0;
+function relight(price,d1){
+  if(!S||!isFinite(price))return;
+  const prev=S.price;S.price=price;if(d1!=null)S.d1=d1;
+  if(d1!=null&&MK[S.id]){MK[S.id].priceChangePercentage24h=d1*100;coinsBar()}
+  const A=Engine.analyze({daily:S.daily,h4:S.h4,long:S.long,price});
+  const P=Engine.plan(A);
+  P.setups.forEach(s=>{const e=(s.zone[0]+s.zone[1])/2;s.entry=e;const old=S.P.setups.find(o=>o.key===s.key);s.hp=old&&Math.abs(old.entry/e-1)<.01?old.hp:Engine.hitProb(A,e,s.stop,s.t1,S.cal?S.cal.k:1)});
+  const best=pickBest(P.setups);
+  const mkt=Engine.market(GL,A,S.sym),total=Math.round(.55*A.score+.25*(S.fund?S.fund.score:0)+.2*mkt.score);
+  Object.assign(S,{A,P,best,mkt,total,verdict:verdictOf(best,total)});
+  S.at=Date.now();render();
+  const px=$('price');px.classList.remove('fu','fd');if(price!==prev){void px.offsetWidth;px.classList.add(price>prev?'fu':'fd');setTimeout(()=>px.classList.remove('fu','fd'),1500)}
+}
+function onTick(p){const tk=p&&(p.data?(Array.isArray(p.data)?p.data[0]:p.data):p);if(!tk)return;const pr=+tk.last;if(!isFinite(pr))return;lastTick=Date.now();LV.ticks.push([Date.now(),pr]);if(LV.ticks.length>300)LV.ticks.shift();relight(pr,isFinite(+tk.change)?+tk.change:null)}
+function startLive(){
+  if(unwatch){unwatch();unwatch=null}
+  const ins=coin+'_USDT';
+  if(typeof mcp.watchTool==='function'){
+    unwatch=mcp.watchTool('Crypto.com','get_ticker',{instrument_name:ins},ev=>{
+      if(coin+'_USDT'!==ins)return;
+      if(ev.type==='data')onTick(parse(ev.result));
+      else if(ev.error&&['needs_reauth','server_not_connected','blocked_by_policy','approval_required','not_in_manifest'].includes(ev.error.code)){lastTick=0;setStatus(errMsg(ev.error,'Crypto.com'))}
+    },{refetchInterval:30000,cache:{staleTime:15000}});
+  }else{
+    const iv=setInterval(()=>{if(document.visibilityState==='visible')call('Crypto.com','get_ticker',{instrument_name:ins},15000).then(r=>{if(coin+'_USDT'===ins)onTick(r.p)}).catch(()=>{})},30000);
+    unwatch=()=>clearInterval(iv);
+  }
+}
+setInterval(()=>{
+  const x=t(),ok=lastTick&&Date.now()-lastTick<90000;
+  $('live').classList.toggle('off',!ok);
+  $('livet').textContent=ok?`${x.live} · ${Math.round((Date.now()-lastTick)/1000)} ${x.sec}`:x.live;
+  if(mcp&&S&&document.visibilityState==='visible'&&Date.now()-fullAt>300000)load();
+},1000);
+function pickBest(list){const o={go:2,near:1,wait:0};return list.slice().sort((a,b)=>(o[b.status]-o[a.status])||(Math.round((b.ok/b.n-a.ok/a.n)*4))||(Math.abs(a.dist)-Math.abs(b.dist)))[0]}
+function verdictOf(best,total){return best.status==='go'&&best.inZone&&total>-25&&best.rr>=1.5&&best.hp&&best.hp.win>=.45?'buy':best.status==='wait'&&total<=-35?'avoid':'wait'}
+
+/* render */
+function render(){
+  if(!S)return;const x=t(),A=S.A,v=A.v,b=S.best;
+  coinFaces(S.sym);
+  $('price').textContent=fp(S.price);
+  {const w=x.w,tk=S.tkd||{},m=S.m||{};$('wst').innerHTML=[[w.hi,fp(+tk.high)],[w.lo,fp(+tk.low)],[w.vol,big(m.totalVolume)],[w.mc,big(m.marketCap)],[w.rk,m.marketCapRank?'#'+m.marketCapRank:'—']].map(([a,b])=>`<div><span>${a}</span><b>${esc(b)}</b></div>`).join('')}
+  $('chg').innerHTML=[[x.d1,S.d1],[x.d7,A.change.d7],[x.d30,A.change.d30],[x.d365,A.change.d365]].map(([l,c])=>`<span>${l} <b class="${cls(c)}">${fpc(c)}</b></span>`).join('');
+  $('upd').textContent=`${x.upd}: ${new Date(S.at).toLocaleTimeString(loc[L],{hour:'2-digit',minute:'2-digit'})}`;
+  // signal card
+  const col={buy:'var(--up)',wait:'var(--mid)',avoid:'var(--dn)'}[S.verdict];
+  $('sig').style.setProperty('--sc',col);
+  $('badge').textContent=x.st[S.verdict];
+  const zs=`${fp(b.zone[0])} – ${fp(b.zone[1])}`,name=x.setup[b.key];
+  const hp=b.hp?p100(b.hp.win):'—';
+  if(S.verdict==='buy'){$('stitle').textContent=x.head.buy(zs);$('swhy').textContent=x.why.buy(name,hp)}
+  else if(S.verdict==='avoid'){$('stitle').textContent=x.head.avoid(fp(b.zone[1]));$('swhy').textContent=x.why.avoid()}
+  else if(b.inZone){$('stitle').textContent=x.head.waitIn(zs);$('swhy').textContent=x.why.waitIn(name,b.ok,b.n)}
+  else{$('stitle').textContent=x.head.wait(zs);$('swhy').textContent=x.why.wait(name,fpc(b.dist),b.ok,b.n)}
+  $('zone').innerHTML=[[x.zone,zs,b.inZone?x.inzone:fpc(b.dist)+' '+x.away,'main'],[x.stop,fp(b.stop),fpc(b.stop/b.entry-1),''],[x.t1,fp(b.t1),fpc(b.t1/b.entry-1),''],[x.t2,fp(b.t2),fpc(b.t2/b.entry-1),''],[x.rr,'1 : '+b.rr.toFixed(1),'',''],[x.ph,hp,b.hp&&b.hp.avgDays?`~${Math.round(b.hp.avgDays)} ${x.days}`:'','']]
+    .map(([l,val,s2,c])=>`<div class="${c}"><span>${l}</span><b class="${l===x.stop?'dn':l===x.t1||l===x.t2?'up':''}">${esc(val)}</b>${s2?`<span>${esc(s2)}</span>`:''}</div>`).join('');
+  $('conds').innerHTML=b.conds.map(c=>`<li class="${c.ok?'ok':''}">${c.ok?'✅':'⬜'} ${x.cond[c.k]}</li>`).join('');
+  $('alt').textContent=x.altL+' '+S.P.setups.filter(s=>s!==b).map(s=>`${x.setup[s.key]} — ${fp(s.zone[0])}–${fp(s.zone[1])} (${s.ok}/${s.n})`).join(' · ');
+  // forecast story
+  const now=new Date();
+  $('story').innerHTML=HZ.map(h=>{const q=S.F.h[h],end=new Date(now.getTime()+h*864e5);
+    const lo=q.p10,hi=q.p90,span=hi-lo||1,pos=z=>Math.max(0,Math.min(100,(z-lo)/span*100));
+    return`<div class="slab st"><div><h3>${x.storyT[h]}</h3><div class="dates">${esc(x.from(dstr(now),dstr(end)))}</div></div>
+    <div>${(()=>{const ch=q.p50/S.price-1,c=Math.abs(ch)<.015?'flat':ch>0?'up':'down',conf=c==='flat'?(S.F.h[h].pUp>.5?q.pUp:1-q.pUp):c==='up'?q.pUp:1-q.pUp;return`<p style="font:700 18px 'Space Grotesk',sans-serif" class="${c==='up'?'up':c==='down'?'dn':'mid'}">${esc(x.call[c](fp(q.p50),fpc(ch)))}</p><p style="margin-top:6px">${esc(x.story(fp(lo),fp(hi)))}</p><span class="lean ${c==='up'?'up':c==='down'?'dn':'mid'}">${esc(x.conf(p100(conf)))}</span>`})()}</div>
+    <div class="rng num"><div class="lb"><span>${fp(lo)}</span><span>${fp(hi)}</span></div><div class="tr"><b style="left:${pos(q.p25)}%;right:${100-pos(q.p75)}%"></b><em style="left:${pos(S.price)}%"></em><i style="left:${pos(q.p50)}%"></i></div><span>${x.rngL}</span></div></div>`}).join('');
+  $('calib').textContent=S.cal?x.calib(p100(S.cal.raw80),p100(S.cal.adj80),S.cal.k):'';
+  // factors
+  gauge(S.total);
+  $('ttitle').textContent=`${x.tot}: ${S.total>0?'+':''}${S.total} — ${x.totT(S.total)}`;
+  $('ttext').textContent=x.totX(A.score,S.fund?S.fund.score:'—',S.mkt.score);
+  const tparts=[[x.fxP.trend,x.trd[A.trend],A.trend==='up'?1:A.trend==='down'?-1:0],[x.fxP.ma,v.ma50!=null&&v.ma200!=null?`${fp(v.ma50)} / ${fp(v.ma200)}`:'—',v.ma50>v.ma200?1:-1],[x.fxP.macd,v.hist>0?'▲':'▼',v.hist>0?1:-1],[x.fxP.rsi,v.rsi!=null?v.rsi.toFixed(0):'—',v.rsi<30?1:v.rsi>70?-1:0],[x.fxP.bb,v.bbPos!=null?p100(Math.max(0,Math.min(1,v.bbPos))):'—',v.bbPos<.1?1:v.bbPos>.9?-1:0]];
+  const fv=p=>({rank:'#'+p.v,liq:fpc(p.v,false),supply:p.v==null?x.noMax:fpc(p.v,false),fdv:'×'+(+p.v).toFixed(2),drawdown:fpc(p.v),mcap24:fpc(p.v/100),dom:(+p.v).toFixed(1)+'%',volRegime:'×'+(+p.v).toFixed(2),mom30:fpc(p.v)}[p.k]);
+  const box=(name,score,rows)=>`<div class="slab fbox"><div class="fhead"><h3>${name}</h3><b class="${sc(score)}">${score>0?'+':''}${score}</b></div><div class="meter"><i style="left:${50+score/2}%"></i></div>${rows}</div>`;
+  const row=(l,val,s,h)=>`<div class="frow"><span>${l}</span><b class="${s>0?'up':s<0?'dn':''}">${esc(val)}</b>${h?`<small>${h}</small>`:''}</div>`;
+  $('fx').innerHTML=box(x.fxN.tech,A.score,tparts.map(([l,val,s])=>row(l,val,s)).join(''))
+    +(S.fund?box(x.fxN.fund,S.fund.score,row(x.mc,big(S.fund.mcap),0)+S.fund.parts.map(p=>row(x.fxP[p.k],fv(p),p.s,x.fxH[p.k])).join('')):'')
+    +box(x.fxN.mkt,S.mkt.score,(GL?row(x.tmc,big(GL.totalMarketCapUsd),0):'')+S.mkt.parts.map(p=>row(x.fxP[p.k],fv(p),p.s,x.fxH[p.k])).join(''));
+  // news
+  const ago=ts=>{const m=Math.max(1,Math.round((Date.now()-Date.parse(ts))/6e4));return m<60?`${m} ${x.ago.m}`:m<1440?`${Math.round(m/60)} ${x.ago.h}`:`${Math.round(m/1440)} ${x.ago.d}`};
+  const nw=(S.news||[]).filter(n=>n&&n.title);
+  $('news').innerHTML=nw.length?nw.slice(0,6).map(n=>{const u=typeof n.url==='string'&&n.url.startsWith('https://')?n.url:null;const inner=`${esc(n.title)}<span>${esc(n.source||'')} · ${n.postedAt?esc(ago(n.postedAt)):''}</span>`;return u?`<a href="${esc(u)}" target="_blank" rel="noopener">${inner}</a>`:`<a>${inner}</a>`}).join(''):`<p style="color:var(--mut)">${x.noNews}</p>`;
+  // indicators
+  const I=x.ind,items=[];
+  if(v.rsi!=null)items.push([I.rsi[0],v.rsi.toFixed(0),I.rsi[1](v.rsi),v.rsi<30?'up':v.rsi>70?'dn':'mid']);
+  if(v.hist!=null)items.push([I.macd[0],v.hist>0?'▲':'▼',I.macd[1](v.hist,v.histPrev),v.hist>0?'up':'dn']);
+  if(v.ma50!=null)items.push([I.ma50[0],fp(v.ma50),I.ma50[1](S.price>v.ma50),S.price>v.ma50?'up':'dn']);
+  if(v.ma200!=null)items.push([I.ma200[0],fp(v.ma200),I.ma200[1](S.price>v.ma200),S.price>v.ma200?'up':'dn']);
+  if(v.bbPos!=null)items.push([I.bb[0],p100(Math.max(0,Math.min(1,v.bbPos))),I.bb[1](v.bbPos),v.bbPos<.1?'up':v.bbPos>.9?'dn':'mid']);
+  if(v.atr!=null)items.push([I.atr[0],fp(v.atr),I.atr[1](v.atr,fpc(v.atr/S.price,false)),'mid']);
+  $('ind').innerHTML=items.map(([n,val,txt,c])=>`<div class="slab ic"><h3>${n}</h3><span class="val num ${c}">${esc(val)}</span><p>${esc(txt)}</p></div>`).join('');
+  const lv=[...A.levels.res.slice().reverse().map(z=>[x.res,z.p,'dn']),[x.nowL,S.price,'now'],...A.levels.sup.map(z=>[x.sup,z.p,'up'])];
+  $('ladder').innerHTML=lv.map(([n,p,c])=>`<div class="${c==='now'?'now':''}"><span class="${c==='now'?'':c}">${n}</span><b>${fp(p)}</b><span>${c==='now'?'':fpc(p/S.price-1)}</span></div>`).join('');
+  // backtest
+  const mx=Math.max(...S.B.map(([,q])=>Math.abs(q.ret)),.05);
+  $('bt').innerHTML=S.B.map(([k,q])=>`<div class="row"><span>${esc(x.bst[k])}</span><div class="track"><i></i><b style="${q.ret>=0?'left:50%':'right:50%'};width:${Math.abs(q.ret)/mx*50}%;background:var(--${q.ret>=0?'up':'dn'})"></b></div><b class="${cls(q.ret)}" style="text-align:end">${fpc(q.ret)}</b><small>${x.mdd} ${fpc(-q.mdd)} · ${q.trades} ${x.trs}${q.winRate!=null?` · ${x.win} ${p100(q.winRate)}`:''}</small></div>`).join('');
+  conclusion();future();riskCalc();draw();drawLive();desktopUpdate();
+  ['tech','fund','mkt'].forEach((k,i)=>$('tw'+(i+1)).textContent=x.fxN[k]);$('tw4').textContent=x.tot;
+  window.__S=S;window.dispatchEvent(new CustomEvent('cr:render',{detail:S}));
+}
+
+function gauge(s){
+  const cx=95,cy=100,r=78,a=v=>Math.PI*(1-(v+100)/200),pt=(v,rr)=>[cx+rr*Math.cos(a(v)),cy-rr*Math.sin(a(v))];
+  const arc=(f,to,c)=>{const[x1,y1]=pt(f,r),[x2,y2]=pt(to,r);return`<path d="M${x1} ${y1}A${r} ${r} 0 0 1 ${x2} ${y2}" stroke="${c}" stroke-width="16" fill="none"/>`};
+  const[nx,ny]=pt(s,r-20);
+  $('gauge').innerHTML=`<path d="M${cx-r} ${cy+6}A${r} ${r} 0 0 1 ${cx+r} ${cy+6}" stroke="#050916" stroke-width="16" fill="none"/>`+arc(-100,-35,'#ff5d6c')+arc(-35,-10,'#ff9a6c')+arc(-10,10,'#f5b942')+arc(10,35,'#9be37a')+arc(35,100,'#2fd08a')
+   +`<line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="#fff" stroke-width="5" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="9" fill="#fff"/>`;
+}
+
+function riskCalc(){
+  const x=t().ro,r=Engine.risk({deposit:+$('rdep').value,riskPct:+$('rpct').value,entry:+$('rent').value,stop:+$('rstop').value});
+  if(!r){$('rout').innerHTML=`<div>${x.bad}</div>`;return}
+  $('rout').innerHTML=[[x.loss,'$'+r.loss.toFixed(2),'dn'],[x.size,'$'+r.size.toFixed(2),''],[x.qty,r.qty.toPrecision(5)+' '+(S?S.sym:''),''],[x.dist,fpc(r.dist,false),''],[x.tp2,fp(r.tp2),'up'],[x.tp3,fp(r.tp3),'up']].map(([a,b,c])=>`<div><span>${a}</span><b class="${c}">${esc(b)}</b></div>`).join('')+(r.capped?`<div class="dn">${x.cap}</div>`:'');
+}
+
+/* chart */
+const svg=$('chart');
+function draw(){
+  if(!S)return;const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;
+  const day=864e5,now=Date.now(),x=t(),b=S.best;
+  const hist=[];S.long.c.forEach((c,i)=>{const ts=S.long.startTs+i*S.long.step*day;if(ts<S.daily[0].t)hist.push([ts,c])});
+  S.daily.forEach(d=>hist.push([d.t,d.c]));hist.push([now,S.price]);
+  const back=Math.max(hz*1.4,60),t0=now-back*day,t1=now+hz*day;
+  const hv=hist.filter(p=>p[0]>=t0),cone=S.F.cone.slice(0,hz);
+  const ys=hv.map(p=>p[1]).concat(cone.flatMap(q=>[q.p10,q.p90]),[b.zone[0],b.stop]);
+  let y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0)*.07;y0-=pad;y1+=pad;
+  const ml=8,mr=78,mt=12,mb=26,X=ts=>ml+(ts-t0)/(t1-t0)*(W-ml-mr),Y=v=>mt+(1-(v-y0)/(y1-y0))*(H-mt-mb),cx=d=>X(now+d*day);
+  const area=(a,c)=>'M'+cone.map(q=>`${cx(q.d).toFixed(1)},${Y(q[a]).toFixed(1)}`).join('L')+'L'+cone.slice().reverse().map(q=>`${cx(q.d).toFixed(1)},${Y(q[c]).toFixed(1)}`).join('L')+`L${X(now)},${Y(S.price)}Z`;
+  const line=p=>'M'+p.map(q=>`${q[0].toFixed(1)},${q[1].toFixed(1)}`).join('L');
+  const e=cone[cone.length-1],right=[e.p90,e.p50,e.p10].map(Y);
+  let g='';
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#1c2758"/>`;if(!right.some(c=>Math.abs(c-y)<15))g+=`<text x="${W-mr+6}" y="${y+4}" font-size="12" fill="#98a2c8">${esc(fp(v))}</text>`}
+  [t0,now,t1].forEach((ts,i)=>{g+=`<text x="${X(ts)}" y="${H-7}" font-size="12" fill="#98a2c8" text-anchor="${['start','middle','end'][i]}">${esc(dstr(new Date(ts)))}</text>`});
+  g+=`<rect x="${ml}" y="${Y(b.zone[1])}" width="${W-mr-ml}" height="${Math.max(2,Y(b.zone[0])-Y(b.zone[1]))}" fill="#2fd08a" opacity=".16"/>`;
+  g+=`<text x="${ml+6}" y="${Y(b.zone[1])-5}" font-size="12" font-weight="600" fill="#2fd08a">${esc(x.bz)} ${esc(fp(b.zone[0]))}–${esc(fp(b.zone[1]))}</text>`;
+  g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(b.stop)}" y2="${Y(b.stop)}" stroke="#ff5d6c" stroke-dasharray="5 5"/><text x="${ml+6}" y="${Y(b.stop)+14}" font-size="12" fill="#ff5d6c">${esc(x.stop)} ${esc(fp(b.stop))}</text>`;
+  if(b.t1<y1){g+=`<line x1="${ml}" x2="${W-mr}" y1="${Y(b.t1)}" y2="${Y(b.t1)}" stroke="#2fd08a" stroke-dasharray="2 5"/><text x="${ml+6}" y="${Y(b.t1)-5}" font-size="12" fill="#2fd08a">${esc(x.t1)} ${esc(fp(b.t1))}</text>`}
+  g+=`<line x1="${X(now)}" x2="${X(now)}" y1="${mt}" y2="${H-mb}" stroke="#98a2c8" stroke-dasharray="3 4"/>`;
+  g+=`<path d="${area('p10','p90')}" fill="#4d74ff" opacity=".18"/><path d="${area('p25','p75')}" fill="#4d74ff" opacity=".3"/>`;
+  g+=`<path d="${line([[X(now),Y(S.price)],...cone.map(q=>[cx(q.d),Y(q.p50)])])}" fill="none" stroke="#8aa4ff" stroke-width="2" stroke-dasharray="6 5"/>`;
+  g+=`<path d="${line(hv.map(p=>[X(p[0]),Y(p[1])]))}" fill="none" stroke="#eef1ff" stroke-width="2.2" stroke-linejoin="round"/>`;
+  g+=`<circle cx="${X(now)}" cy="${Y(S.price)}" r="5" fill="#f5b942" stroke="#060a1c" stroke-width="2"/>`;
+  [e.p90,e.p50,e.p10].forEach(v=>{g+=`<text x="${W-mr+6}" y="${Y(v)+4}" font-size="12" font-weight="700" fill="#8aa4ff">${esc(fp(v))}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=g;
+  $('legend').innerHTML=`<span style="--c:#eef1ff">${x.hist}</span><span style="--c:#8aa4ff">${x.med}</span><span style="--c:rgba(77,116,255,.55)">${x.r50}</span><span style="--c:rgba(77,116,255,.3)">${x.r80}</span><span style="--c:rgba(47,208,138,.5)">${x.bz}</span><span style="--c:#ff5d6c">${x.stop}</span>`;
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+
+
+/* conclusion under factors */
+function conclusion(){
+  if(!S)return;const x=t(),A=S.A,v=A.v,items=[];
+  const tw=A.parts.reduce((q,p)=>q+p.w,0)||1;
+  A.parts.forEach(p=>{if(!p.val)return;let k=p.key;if(k==='rsiMid')k=v.rsi>=50?'rsiMidU':'rsiMidD';if(!x.rs[k])return;items.push({txt:x.rs[k],imp:p.val*p.w/tw*.55})});
+  const add=(src,wt,fmt)=>{if(!src)return;const ws=src.parts.reduce((q,p)=>q+p.w,0)||1;src.parts.forEach(p=>{if(!p.s)return;const f=x.rf[p.k];if(!f)return;items.push({txt:f(fmt(p),p.s>0,S.sym==='BTC'),imp:p.s*p.w/ws*wt})})};
+  const fmt=p=>({rank:p.v,liq:fpc(p.v,false),supply:p.v==null?null:fpc(p.v,false),fdv:'×'+(+p.v).toFixed(2),drawdown:fpc(Math.abs(p.v),false),mcap24:fpc(p.v/100),dom:(+p.v).toFixed(1)+'%',volRegime:'×'+(+p.v).toFixed(1),mom30:fpc(Math.abs(p.v),false)}[p.k]);
+  add(S.fund,.25,fmt);add(S.mkt,.2,fmt);
+  const pUp=S.F.h[30].pUp,dir=S.total>=10?'up':S.total<=-10?'down':'side';
+  const sign=dir==='up'?1:dir==='down'?-1:0;
+  let pro=items.filter(i=>sign?i.imp*sign>0:true).sort((a,b)=>Math.abs(b.imp)-Math.abs(a.imp)).slice(0,sign?4:3);
+  let con=items.filter(i=>sign?i.imp*sign<0:false).sort((a,b)=>Math.abs(b.imp)-Math.abs(a.imp)).slice(0,3);
+  if(!sign){const up=items.filter(i=>i.imp>0).sort((a,b)=>b.imp-a.imp).slice(0,3),dn=items.filter(i=>i.imp<0).sort((a,b)=>a.imp-b.imp).slice(0,3);pro=up;con=dn}
+  const r1=A.levels.res[0]?A.levels.res[0].p:S.price*1.05,s1=A.levels.sup[0]?A.levels.sup[0].p:S.price*.95;
+  const el=$('concl');el.style.setProperty('--cc',dir==='up'?'var(--up)':dir==='down'?'var(--dn)':'var(--mid)');
+  const li=a=>a.map(i=>`<li>${i.imp>0?'🟢':'🔴'} ${esc(i.txt)}</li>`).join('');
+  el.innerHTML=`<h3>${esc(x.cH[dir])}</h3><p style="margin:0">${esc(x.cProb(p100(pUp)))}</p>`
+    +(pro.length?`<h4>${sign?x.cWhy:'＋'}</h4><ul>${li(pro)}</ul>`:'')
+    +(con.length?`<h4>${sign?x.cBut:'－'}</h4><ul>${li(con)}</ul>`:'')
+    +`<div class="watch">👀 ${esc(x.cWatch(fp(r1),fp(s1)))}</div>`;
+}
+
+/* live intraday chart */
+const lsvg=$('livechart');
+function watchCandles(){
+  if(LV.un){LV.un();LV.un=null}
+  if(!mcp||typeof mcp.watchTool!=='function')return;
+  const ins=coin+'_USDT',tf=LV.tf;
+  LV.un=mcp.watchTool('Crypto.com','get_candlestick',{instrument_name:ins,timeframe:tf},ev=>{
+    if(coin+'_USDT'!==ins||LV.tf!==tf)return;
+    if(ev.type==='data'){LV.c=candles(parse(ev.result));drawLive()}
+  },{refetchInterval:{'1m':60000,'5m':120000,'15m':300000}[tf],cache:{staleTime:30000}});
+}
+function livePoints(){
+  const pts=LV.c.map(c=>[c.t+({'1m':6e4,'5m':3e5,'15m':9e5}[LV.tf]),c.c]);
+  const lastT=pts.length?pts[pts.length-1][0]-({'1m':6e4,'5m':3e5,'15m':9e5}[LV.tf]):0;
+  LV.ticks.filter(q=>q[0]>lastT).forEach(q=>pts.push(q));
+  if(S&&(!pts.length||Date.now()-pts[pts.length-1][0]>5e3))pts.push([Date.now(),S.price]);
+  return pts.sort((a,b)=>a[0]-b[0]);
+}
+function drawLive(){
+  if(!S)return;const W=lsvg.clientWidth,H=lsvg.clientHeight;if(!W)return;
+  const pts=livePoints();if(pts.length<2){lsvg.innerHTML='';$('ldir').textContent='';return}
+  const x=t(),ys=pts.map(p=>p[1]);let lo=Math.min(...ys),hi=Math.max(...ys);const pad=(hi-lo)*.12||hi*.001;
+  const target={y0:lo-pad,y1:hi+pad,t0:pts[0][0],t1:pts[pts.length-1][0]};
+  const from=LV.disp||target,start=performance.now(),dur=rm.matches?0:600;
+  cancelAnimationFrame(LV.anim);
+  const step=now=>{const k=dur?Math.min(1,(now-start)/dur):1,e=1-(1-k)**3,d={};for(const q in target)d[q]=from[q]+(target[q]-from[q])*e;LV.disp=d;paintLive(pts,d,W,H,x);if(k<1)LV.anim=requestAnimationFrame(step)};
+  LV.anim=requestAnimationFrame(step);
+  // direction text
+  const win={'1m':15,'5m':60,'15m':180}[LV.tf],cut=Date.now()-win*6e4,rec=pts.filter(p=>p[0]>=cut),seg=rec.length>=2?rec:pts.slice(-3);
+  const n=seg.length,mx=seg.reduce((q,p)=>q+p[0],0)/n,my=seg.reduce((q,p)=>q+p[1],0)/n;
+  const sl=seg.reduce((q,p)=>q+(p[0]-mx)*(p[1]-my),0)/(seg.reduce((q,p)=>q+(p[0]-mx)**2,0)||1);
+  const ch=seg[n-1][1]/seg[0][1]-1,thr={'1m':.001,'5m':.002,'15m':.004}[LV.tf],dr=Math.abs(ch)<thr||Math.sign(sl)!==Math.sign(ch)?0:Math.sign(ch);
+  const wch=pts[pts.length-1][1]/pts[0][1]-1;
+  $('ldir').innerHTML=`<b class="${dr>0?'up':dr<0?'dn':'mid'}">${esc(x.ldir(dr,fpc(ch),win))}</b><span>${esc(x.lwin(fpc(wch),`${x.lhi} ${fp(hi)} · ${x.llo} ${fp(lo)}`))}</span>`;
+}
+function paintLive(pts,d,W,H,x){
+  const ml=8,mr=84,mt=14,mb=24,X=ts=>ml+(ts-d.t0)/((d.t1-d.t0)||1)*(W-ml-mr),Y=v=>mt+(1-(v-d.y0)/((d.y1-d.y0)||1))*(H-mt-mb);
+  const last=pts[pts.length-1],up=last[1]>=pts[0][1],col=up?'#2fd08a':'#ff5d6c';
+  let g=`<defs><linearGradient id="lg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="${col}" stop-opacity=".35"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient></defs>`;
+  for(let i=0;i<=3;i++){const v=d.y0+(d.y1-d.y0)*i/3,y=Y(v);g+=`<line x1="${ml}" x2="${W-mr}" y1="${y}" y2="${y}" stroke="#1c2758"/>`;if(Math.abs(y-Y(last[1]))>14)g+=`<text x="${W-mr+6}" y="${y+4}" font-size="11" fill="#98a2c8">${esc(fp(v))}</text>`}
+  const tf=ts=>new Date(ts).toLocaleTimeString(loc[L],{hour:'2-digit',minute:'2-digit'});
+  g+=`<text x="${ml}" y="${H-6}" font-size="11" fill="#98a2c8">${tf(d.t0)}</text><text x="${W-mr}" y="${H-6}" font-size="11" fill="#98a2c8" text-anchor="end">${tf(d.t1)}</text>`;
+  const path=pts.map(p=>`${X(p[0]).toFixed(1)},${Y(p[1]).toFixed(1)}`).join('L');
+  g+=`<path d="M${X(pts[0][0])},${H-mb}L${path}L${X(last[0])},${H-mb}Z" fill="url(#lg)"/><path d="M${path}" fill="none" stroke="${col}" stroke-width="2.2" stroke-linejoin="round"/>`;
+  const ly=Y(last[1]);
+  g+=`<line x1="${ml}" x2="${W-mr}" y1="${ly}" y2="${ly}" stroke="${col}" stroke-dasharray="3 4" opacity=".7"/>`;
+  g+=`<rect x="${W-mr+2}" y="${ly-11}" width="${mr-4}" height="22" rx="6" fill="${col}"/><text x="${W-mr+6}" y="${ly+4}" font-size="12" font-weight="700" fill="#060a1c">${esc(fp(last[1]))}</text>`;
+  g+=`<circle cx="${X(last[0])}" cy="${ly}" r="5" fill="${col}"><animate attributeName="r" values="5;9;5" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;.4;1" dur="1.6s" repeatCount="indefinite"/></circle>`;
+  lsvg.setAttribute('viewBox',`0 0 ${W} ${H}`);lsvg.innerHTML=g;
+}
+new ResizeObserver(()=>{LV.disp=null;drawLive()}).observe(lsvg);
+$('ltf').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.f===LV.tf)return;LV.tf=b.dataset.f;LV.c=[];LV.disp=null;document.querySelectorAll('#ltf button').forEach(q=>q.setAttribute('aria-pressed',q.dataset.f===LV.tf));watchCandles();drawLive()});
+
+
+/* desktop app: install button, icon, tray price, notifications, global shortcut */
+const DK={api:null,tray:false,notif:false,lastVerdict:null,lastIn:null};
+function drawIcon(size=256){
+  const c=document.createElement('canvas');c.width=c.height=size;const g=c.getContext('2d'),r=size/2;
+  const bg=g.createRadialGradient(r*.65,r*.55,r*.1,r,r,r);bg.addColorStop(0,'#c3d1ff');bg.addColorStop(.35,'#5b80ff');bg.addColorStop(.75,'#2443b8');bg.addColorStop(1,'#16297a');
+  g.fillStyle='#0b1230';g.beginPath();g.arc(r,r,r,0,7);g.fill();
+  g.fillStyle=bg;g.beginPath();g.arc(r,r,r*.9,0,7);g.fill();
+  g.strokeStyle='rgba(255,255,255,.35)';g.lineWidth=size*.03;g.beginPath();g.arc(r,r,r*.78,0,7);g.stroke();
+  g.strokeStyle='#fff';g.lineWidth=size*.07;g.lineJoin='round';g.lineCap='round';g.beginPath();
+  [[.24,.66],[.42,.5],[.55,.6],[.76,.34]].forEach(([x,y],i)=>i?g.lineTo(x*size,y*size):g.moveTo(x*size,y*size));g.stroke();
+  g.fillStyle='#2fd08a';g.beginPath();g.moveTo(.8*size,.26*size);g.lineTo(.8*size,.42*size);g.lineTo(.66*size,.3*size);g.closePath();g.fill();
+  return c.toDataURL('image/png');
+}
+function trayIcon(){
+  const c=document.createElement('canvas');c.width=c.height=36;const g=c.getContext('2d');
+  g.strokeStyle='#000';g.lineWidth=4;g.lineJoin='round';g.lineCap='round';g.beginPath();
+  [[4,26],[13,17],[20,22],[32,8]].forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y));g.stroke();
+  return c.toDataURL('image/png');
+}
+async function desktopInit(){
+  let d=null;try{d=await claude.use('desktop')}catch(_){}
+  const btn=$('inst');
+  if(!d)return;
+  if(!d.tray){ // not inside the installed app: offer install / open
+    const offer=async st=>{
+      const x=t();if(st==='opened'||st==='cancelled')return;
+      const open=st==='installed'&&d.install.open;
+      if(open||st==='available'){btn.hidden=false;btn.textContent=open?x.dOpen:x.dInst;btn.onclick=()=>d.install[open?'open':'request']().then(offer,()=>{})}
+      else btn.hidden=true;
+    };
+    try{offer(await d.install.state())}catch(_){}
+    return;
+  }
+  DK.api=d;
+  d.app.dock.setIcon(drawIcon()).catch(()=>{});
+  d.window.setOptions({width:1320,height:900,minWidth:420,minHeight:560}).catch(()=>{});
+  const st=await d.permissions.state().catch(()=>({}));
+  DK.tray=st['menu-bar']==='granted';DK.notif=st.notifications==='granted';
+  if(st.shortcuts==='granted')registerShortcut();
+  if(!(DK.tray&&DK.notif&&st.shortcuts==='granted')&&[st['menu-bar'],st.notifications,st.shortcuts].some(v=>v==='prompt'||v==='denied')){
+    btn.hidden=false;btn.textContent=t().dPerm;
+    btn.onclick=async()=>{
+      const cur=await d.permissions.state().catch(()=>({}));
+      if(['menu-bar','notifications','shortcuts'].some(k=>cur[k]==='denied')){await d.permissions.manage().catch(()=>{})}
+      else await d.permissions.request(['menu-bar','notifications','shortcuts']).catch(()=>{});
+      const s2=await d.permissions.state().catch(()=>({}));
+      DK.tray=s2['menu-bar']==='granted';DK.notif=s2.notifications==='granted';if(s2.shortcuts==='granted')registerShortcut();
+      if(DK.tray&&DK.notif)btn.hidden=true;desktopUpdate();
+    };
+  }
+  desktopUpdate();
+}
+function registerShortcut(){
+  const d=DK.api;if(!d||DK.sc)return;DK.sc=true;
+  d.globalShortcut.register('Alt+Shift+K',()=>{d.window.show().catch(()=>{});openDrawer()}).catch(()=>{DK.sc=false});
+}
+function desktopUpdate(){
+  const d=DK.api;if(!d||!S)return;const x=t();
+  const ch=S.d1,arrow=ch==null?'':ch>=0?'▲':'▼';
+  const title=`${S.sym} ${fp(S.price)} ${arrow}${ch==null?'':fpc(Math.abs(ch),false)}`.slice(0,30);
+  if(DK.tray){
+    d.tray.set({icon:trayIcon(),title,toolTip:`${x.st[S.verdict]} · ${x.zone}: ${fp(S.best.zone[0])}–${fp(S.best.zone[1])}`.slice(0,100),
+      menu:[{label:title,enabled:false},{label:x.st[S.verdict],enabled:false},{type:'separator'},
+        ...COINS.map(([c])=>({label:c,type:'radio',checked:c===S.sym,click:()=>{switchCoin(c);d.window.show().catch(()=>{})}})),
+        {type:'separator'},{label:'🤖 '+x.fab,click:()=>{d.window.show().catch(()=>{});openDrawer()}},{label:x.dShow,click:()=>d.window.show().catch(()=>{})}]
+    }).catch(()=>{DK.tray=false});
+  }
+  d.app.dock.setBadge(ch==null?'':`${ch>=0?'+':''}${(ch*100).toFixed(1)}%`).catch(()=>{});
+  // notifications: verdict change or entering the buy zone
+  const key=S.sym+':'+S.verdict,inZ=S.sym+':'+S.best.inZone;
+  if(DK.notif){
+    if(DK.lastVerdict&&DK.lastVerdict!==key&&DK.lastVerdict.split(':')[0]===S.sym)d.notification.show({body:x.dNotV(S.sym,x.st[S.verdict],fp(S.price))}).catch(()=>{});
+    if(DK.lastIn&&DK.lastIn!==inZ&&S.best.inZone&&DK.lastIn.split(':')[0]===S.sym)d.notification.show({body:x.dNotZ(S.sym,fp(S.price),`${fp(S.best.zone[0])}–${fp(S.best.zone[1])}`,fp(S.best.stop))}).catch(()=>{});
+  }
+  DK.lastVerdict=key;DK.lastIn=inZ;
+}
+
+
+/* future forecast: any day up to 2 years */
+function future(){
+  if(!S||!S.F.cone)return;const x=t(),d=Math.max(1,Math.min(730,+$('fday').value||30)),q=S.F.cone[Math.min(d,S.F.cone.length)-1];if(!q)return;
+  const date=new Date(Date.now()+d*864e5),ch=q.p50/S.price-1,c=Math.abs(ch)<.015?'flat':ch>0?'up':'down';
+  const conf=c==='up'?q.pUp:c==='down'?1-q.pUp:Math.max(q.pUp,1-q.pUp),cc=c==='up'?'up':c==='down'?'dn':'mid';
+  const ds=L==='en'?`${MON.en[date.getMonth()]} ${date.getDate()}, ${date.getFullYear()}`:`${dstr(date)} ${date.getFullYear()}`;
+  $('fcall').innerHTML=`<div class="dt">${esc(x.fon(ds,d))}</div><div class="px2 ${cc}">${esc(fp(q.p50))}</div><div class="cl ${cc}">${esc(x.call[c](fp(q.p50),fpc(ch)))}</div><p>${esc(x.story(fp(q.p10),fp(q.p90)))}</p><p class="${cc}" style="font-weight:700">${esc(x.conf(p100(conf)))}</p><p style="color:var(--mut);font-size:14px">${esc(x.fwhy((S.total>0?'+':'')+S.total))}</p>`;
+  $('fnums').innerHTML=[[x.fmed,fp(q.p50),cc],[x.fr50,`${fp(q.p25)} – ${fp(q.p75)}`,''],[x.fr80,`${fp(q.p10)} – ${fp(q.p90)}`,''],[x.fup,p100(q.pUp),'up'],[x.fdn,p100(1-q.pUp),'dn'],[L==='en'?'Change':L==='ru'?'Изменение':'Ўзгариш',fpc(ch),cc]].map(([a,b,k])=>`<div><span>${a}</span><b class="${k}">${esc(b)}</b></div>`).join('');
+  document.querySelectorAll('#fq button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.d===d));
+  const rows=Array.from({length:12},(_,i)=>{const dd=(i+1)*30,z=S.F.cone[dd-1];return{dd,z,ch:z.p50/S.price-1}});
+  const mx=Math.max(.05,...rows.map(r=>Math.abs(r.ch)));
+  $('months').innerHTML=rows.map(r=>{const dt=new Date(Date.now()+r.dd*864e5),w=Math.abs(r.ch)/mx*50,k=r.ch>=0?'up':'dn';
+    return`<div class="r"><span>${esc(L==='en'?`${MON.en[dt.getMonth()]} ${dt.getFullYear()}`:`${(L==='ru'?['январь','февраль','март','апрель','май','июнь','июль','август','сентябрь','октябрь','ноябрь','декабрь']:MON.uz)[dt.getMonth()]} ${dt.getFullYear()}`)}</span><div class="tr"><i></i><b style="${r.ch>=0?'left:50%':'right:50%'};width:${w}%;background:var(--${k})"></b></div><span><b class="${k}">${esc(fp(r.z.p50))} ${esc(fpc(r.ch))}</b><br><small>${esc(fp(r.z.p10))} – ${esc(fp(r.z.p90))}</small></span></div>`}).join('');
+}
+$('fday').addEventListener('input',future);
+$('fq').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('fday').value=b.dataset.d;future()});
+/* tilt on the signal card */
+const sig=$('sig'),rm=matchMedia('(prefers-reduced-motion: reduce)');
+sig.addEventListener('pointermove',e=>{if(rm.matches||e.pointerType!=='mouse')return;const r=sig.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;sig.style.transform=`perspective(1100px) rotateX(${-py*5}deg) rotateY(${px*5}deg)`});
+sig.addEventListener('pointerleave',()=>{sig.style.transform=''});
+
+/* chat */
+function summary(R){
+  if(!R)return null;const A=R.A,v=A.v,r=n=>n==null||!isFinite(n)?null:+(+n).toPrecision(6),b=R.best;
+  return {coin:R.sym,coingeckoId:R.id,priceUSD:r(R.price),change:{d1:r(R.d1),d7:r(A.change.d7),d30:r(A.change.d30),y1:r(A.change.d365)},
+    verdict:t().st[R.verdict].replace(/^\S+\s/,''),overallScore:R.total,technicalScore:A.score,fundamentalScore:R.fund?R.fund.score:null,marketScore:R.mkt.score,trend:A.trend,
+    entryPlan:{name:b.key,status:b.status,buyZone:[r(b.zone[0]),r(b.zone[1])],priceInZone:b.inZone,distanceToZone:r(b.dist),stop:r(b.stop),target1:r(b.t1),target2:r(b.t2),rewardRisk:r(b.rr),probTargetBeforeStop:b.hp?r(b.hp.win):null,conditions:b.conds.map(c=>({c:c.k,ok:c.ok}))},
+    otherPlans:R.P.setups.filter(q=>q!==b).map(q=>({name:q.key,status:q.status,zone:[r(q.zone[0]),r(q.zone[1])],met:`${q.ok}/${q.n}`})),
+    indicators:{rsi14d:r(v.rsi),rsi4h:r(v.rsi4h),macd4hHist:r(v.hist),ma50d:r(v.ma50),ma200d:r(v.ma200),bollingerPos:r(v.bbPos),atrDaily:r(v.atr)},
+    fundamentals:R.fund?{rank:R.fund.rank,marketCap:R.fund.mcap,volumeToCap:r(R.fund.liq),supplyIssuedOfMax:r(R.fund.sup),fdvToCap:r(R.fund.fdv),fromYearHigh:r(R.fund.dd)}:null,
+    support:A.levels.sup.map(z=>r(z.p)),resistance:A.levels.res.map(z=>r(z.p)),
+    forecast:Object.fromEntries(HZ.map(h=>{const q=R.F.h[h];return[h+'d',{until:new Date(Date.now()+h*864e5).toISOString().slice(0,10),median:r(q.p50),changePct:r((q.p50/R.price-1)*100),range80:[r(q.p10),r(q.p90)],probUp:r(q.pUp)}]})),
+    monthly12:R.F.cone?Array.from({length:12},(_,i)=>{const z=R.F.cone[(i+1)*30-1];return{until:new Date(Date.now()+(i+1)*30*864e5).toISOString().slice(0,10),median:r(z.p50),range80:[r(z.p10),r(z.p90)],probUp:r(z.pUp)}}).concat([{until:new Date(Date.now()+730*864e5).toISOString().slice(0,10),median:r(R.F.cone[729].p50),range80:[r(R.F.cone[729].p10),r(R.F.cone[729].p90)],probUp:r(R.F.cone[729].pUp)}]):null,
+    backtest1y:Object.fromEntries(R.B.map(([k,q])=>[k,{ret:r(q.ret),maxDD:r(q.mdd),trades:q.trades}])),
+    modelCheck:R.cal?{range80HitRate:r(R.cal.raw80),widenedBy:r(R.cal.k)}:null,
+    news:(R.news||[]).slice(0,5).map(n=>({title:String(n.title||'').slice(0,160),source:n.source,at:n.postedAt}))};
+}
+const CACHE={};
+async function resolveCoin(q){
+  q=String(q||'').trim();const up=q.toUpperCase().replace(/[-_/]?USDT?$/,'');
+  const hit=COINS.find(c=>c[0]===up||c[1]===q.toLowerCase());if(hit)return{sym:hit[0],id:hit[1]};
+  const r=await call('CoinGecko','search-coingecko',{query:q,type:'coin'},3600000);const p=r.p||{};
+  const cands=(p.selected?[p.selected]:[]).concat(p.candidates||[]).filter(c=>c&&c.identity&&c.identity.id);
+  if(!cands.length)throw new Error('coin not found: '+q);
+  const exact=cands.filter(c=>String(c.symbol||'').toUpperCase()===up).sort((a,b)=>(a.marketCapRank||1e9)-(b.marketCapRank||1e9));
+  const c=exact[0]||cands.slice().sort((a,b)=>(a.marketCapRank||1e9)-(b.marketCapRank||1e9))[0];
+  return{sym:String(c.symbol||up).toUpperCase(),id:c.identity.id,name:c.name};
+}
+function switchCoin(up){
+  if(up===coin)return;coin=up;try{localStorage.setItem('cr-coin',coin)}catch(_){}
+  coinsBar();coinFaces(coin);$('price').textContent='—';
+  if(unwatch){unwatch();unwatch=null}if(LV.un){LV.un();LV.un=null}LV.c=[];LV.ticks=[];LV.disp=null;lastTick=0;load();
+}
+const TOOLS=[
+ {name:'analyze_coin',description:"Full live analysis of one coin: price, technical/fundamental/market scores, rule-based buy plan (zone, stop, targets, conditions), dated forecasts for 7/30/60/90/365 days, support/resistance, backtests, news. Works for coins with a USDT pair on Crypto.com. Use it for any question about a coin's outlook, whether to buy, targets or forecasts.",inputSchema:{type:'object',properties:{coin:{type:'string',description:'Ticker or name, e.g. BTC, ethereum, PEPE'}},required:['coin']},
+  execute:async({coin:c})=>{const {sym,id}=await resolveCoin(c);if(S&&S.sym===sym)return summary(S);const key=sym+id;if(CACHE[key]&&Date.now()-CACHE[key].t<120000)return CACHE[key].v;try{const v=summary(await compute(sym,id));CACHE[key]={t:Date.now(),v};return v}catch(e){return{error:'No usable Crypto.com '+sym+'_USDT data; use get_market_data and get_coin_info instead',details:(e.errs||[]).join(' ')}}}},
+ {name:'get_market_data',description:'Current price, market cap, rank, 24h volume, 24h change and supply for up to 10 coins (CoinGecko). Use it to compare coins or find the strongest one.',inputSchema:{type:'object',properties:{coins:{type:'array',items:{type:'string'},description:"Tickers or names; omit for the page's 10 main coins"}}},
+  execute:async({coins})=>{const ids=coins&&coins.length?(await Promise.all(coins.slice(0,10).map(resolveCoin))).map(q=>q.id):COINS.map(c=>c[1]);const r=await call('CoinGecko','get-coin-markets',{ids},120000);return((r.p||{}).coins||[]).map(c=>({id:c.id,symbol:c.symbol,price:c.currentPrice,change24hPct:c.priceChangePercentage24h,marketCap:c.marketCap,rank:c.marketCapRank,volume24h:c.totalVolume,circulating:c.circulatingSupply,maxSupply:c.maxSupply}))}},
+ {name:'get_coin_info',description:'What a project is: description, categories, links, launch date (CoinGecko).',inputSchema:{type:'object',properties:{coin:{type:'string'}},required:['coin']},
+  execute:async({coin:c})=>{const {id}=await resolveCoin(c);const r=await call('CoinGecko','get-coin-info',{id},86400000);return JSON.parse(JSON.stringify(r.p||{},(k,v)=>typeof v==='string'&&v.length>1500?v.slice(0,1500)+'…':v))}},
+ {name:'get_news',description:'Latest crypto news headlines, global or for one coin. Present headlines as published; never label them bullish or bearish.',inputSchema:{type:'object',properties:{coin:{type:'string',description:'Optional ticker or name'}}},
+  execute:async({coin:c})=>{const inp={limit:8};if(c)inp.coinId=(await resolveCoin(c)).id;const r=await call('CoinGecko','get-crypto-news',inp,600000);return((r.p||{}).articles||[]).map(n=>({title:n.title,source:n.source,at:n.postedAt,url:n.url}))}},
+ {name:'get_market_overview',description:'Whole crypto market: total market cap and 24h change, BTC/ETH dominance, top coins, and coins trending right now.',inputSchema:{type:'object',properties:{}},
+  execute:async()=>{const [g,tr]=await Promise.allSettled([call('CoinGecko','get-global-market',{},120000),call('CoinGecko','get-trending',{},600000)]);return{global:g.status==='fulfilled'?g.value.p:null,trending:tr.status==='fulfilled'?((tr.value.p||{}).coins||[]).map(c=>({id:c.id,symbol:c.symbol,rank:c.marketCapRank,price:c.price,change24hPct:c.priceChangePercentage24h})):null}}},
+ {name:'get_live_price',description:'Live Crypto.com ticker for one coin (last price, 24h high/low/change).',inputSchema:{type:'object',properties:{coin:{type:'string'}},required:['coin']},
+  execute:async({coin:c})=>{const {sym}=await resolveCoin(c);const r=await call('Crypto.com','get_ticker',{instrument_name:sym+'_USDT'},10000);const p=r.p||{},d=p.data?(Array.isArray(p.data)?p.data[0]:p.data):p;return{coin:sym,last:+d.last,high24h:+d.high,low24h:+d.low,change24h:+d.change}}},
+ {name:'risk_calculator',description:'Position size for a trade: deposit in USD, risk percent per trade, entry price, stop-loss price.',inputSchema:{type:'object',properties:{deposit:{type:'number'},riskPct:{type:'number'},entry:{type:'number'},stop:{type:'number'}},required:['deposit','riskPct','entry','stop']},
+  execute:async i=>Engine.risk(i)||{error:'invalid numbers'}},
+ {name:'open_coin',description:'Show one of the page coins (BTC, ETH, SOL, XRP, DOGE, ADA, AVAX, LINK, LTC, DOT) on the page when the user wants to see it.',inputSchema:{type:'object',properties:{coin:{type:'string'}},required:['coin']},
+  execute:async({coin:c})=>{const up=String(c).toUpperCase();if(!COINS.some(q=>q[0]===up))return{error:'not one of the page coins'};switchCoin(up);return{opened:up}}}
+];
+function addMsg(role,text){const d=document.createElement('div');d.className='m '+(role==='user'?'u':role==='status'?'s':'a');d.textContent=text;$('msgs').appendChild(d);$('msgs').scrollTop=1e9;return d}
+async function ask(q){
+  q=q.trim();if(!q||busy)return;
+  openDrawer();
+  if(!sample){addMsg('assistant',t().noai);return}
+  if(!chatLog.length)$('msgs').innerHTML='';
+  busy=true;$('csend').disabled=true;addMsg('user',q);chatLog.push({role:'user',content:q});
+  let box=null;const x=t();
+  const lang={uz:'Uzbek in Cyrillic script (if the user writes in Latin script, answer in Latin)',ru:'Russian',en:'English'}[L];
+  const sys=`You are "Crypto AI agent", an expert crypto market analyst and patient teacher built into a crypto analysis page. Today is ${new Date().toISOString().slice(0,10)}. Use only the user's language words (no English words in brackets). Answer in ${lang} unless the user clearly writes in another language.
+How to work:
+- Use the tools whenever the answer depends on current data: analyze_coin for a coin's outlook, buy plan or forecast; get_market_data to compare coins or find the strongest; get_news for news; get_market_overview for the whole market and trending coins; get_coin_info for what a project is; get_live_price for a quick price; risk_calculator for position sizing; open_coin when the user wants to see a coin on the page. Call several tools when needed. Never say you lack data before trying the tools.
+- For general knowledge (terms, how crypto, exchanges, wallets, security and taxes work, strategies, history) answer thoroughly from your own knowledge.
+- Explain so simply that a 12-year-old understands: short sentences, everyday comparisons, concrete numbers and dates.
+- When asked whether price will rise or fall, give the robot's clear call per period from analyze_coin's forecast (for example "by Jan 11 the robot expects about $45,500, −4.7%, confidence 58%"), plus the 8-in-10 range and the main reasons (scores, trend, key indicators).
+- The buy plan is rule-based: explain exactly what it says (buy zone, conditions, stop, targets) as the rules' output. Always mention the stop-loss for entries. Never promise profit; probabilities are not guarantees. Never invent numbers the tools did not return.
+- Headlines are given as published; do not label them bullish or bearish.
+- End answers about buying or selling with one short line: not financial advice.
+- Plain text; simple numbered or dashed lists are fine; no tables, no markdown headings or bold.
+The coin currently open on the page (JSON): ${S?JSON.stringify(summary(S)):'not loaded'}`;
+  const msgs=chatLog.slice(-14).map(m=>({...m}));
+  while(msgs.length&&msgs[0].role!=='user')msgs.shift();
+  msgs[0].content=sys+'\n\nUser: '+msgs[0].content;
+  const tools=TOOLS.map(tl=>({...tl,execute:async inp=>{addMsg('status',`🔎 ${inp&&inp.coin?String(inp.coin).toUpperCase()+' — ':''}${x.tool[tl.name]||tl.name}…`);try{return await tl.execute(inp||{})}catch(e){return{error:String(e&&e.message||e).slice(0,200)}}}}));
+  try{
+    const res=await sample(msgs,{cache:false,tools,onText:({text})=>{if(!box)box=addMsg('assistant','');box.textContent=text;$('msgs').scrollTop=1e9}});
+    if(!box)box=addMsg('assistant','');box.textContent=res.text;chatLog.push({role:'assistant',content:res.text});
+  }catch(e){
+    if(!box)box=addMsg('assistant','');
+    if(e&&e.code==='not_granted'){sample=null;box.textContent=x.noai}
+    else box.textContent=(e&&e.text)||x.aiErr;
+    if(e&&e.text)chatLog.push({role:'assistant',content:e.text});else chatLog.pop();
+  }
+  busy=false;$('csend').disabled=false;
+}
+function openDrawer(){$('drawer').classList.add('open');$('drawer').setAttribute('aria-hidden','false');$('scrim').classList.add('open');setTimeout(()=>{try{$('cq').focus()}catch(_){}},250)}
+function closeDrawer(){$('drawer').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');$('scrim').classList.remove('open');$('fab').focus()}
+
+/* events */
+document.querySelector('.langs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;L=b.dataset.l;try{localStorage.setItem('cr-lang',L)}catch(_){}texts();render()});
+$('coins').addEventListener('click',e=>{const b=e.target.closest('button');if(b)switchCoin(b.dataset.c)});
+$('hz').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;hz=+b.dataset.h;document.querySelectorAll('#hz button').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.h===hz));draw()});
+$('refresh').addEventListener('click',()=>load(true));
+$('fab').addEventListener('click',openDrawer);$('hai').addEventListener('click',openDrawer);$('dclose').addEventListener('click',closeDrawer);$('scrim').addEventListener('click',closeDrawer);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('drawer').classList.contains('open'))closeDrawer()});
+$('askbtn').addEventListener('click',()=>{openDrawer();if(!busy&&S)ask({uz:`${S.sym} ҳақида тўлиқ хулоса бер: ҳозир нима қилиш керак, ой ва йил прогнози, сабаблари`,ru:`Дай полный вывод по ${S.sym}: что делать сейчас, прогноз на месяц и год, причины`,en:`Give a full verdict on ${S.sym}: what to do now, month and year forecast, reasons`}[L])});
+$('snav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const el=$({signal:'sec-signal',future:'sec-future',live:'sec-live',chart:'sec-chart'}[b.dataset.s]||b.dataset.s);if(el)el.scrollIntoView({behavior:rm.matches?'auto':'smooth',block:'start'})});
+$('rform').addEventListener('input',riskCalc);$('rform').addEventListener('submit',e=>e.preventDefault());
+$('chips').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('cform').addEventListener('submit',e=>{e.preventDefault();const q=$('cq').value;$('cq').value='';ask(q)});
+$('cq').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('cform').requestSubmit()}});
+
+coinFaces(coin);texts();riskCalc();
+if(window.claude&&claude.use){
+  desktopInit();
+  claude.use('mcp').then(m=>{mcp=m;if(!m){setStatus(t().noMcp);$('stitle').textContent='—';return}load()}).catch(()=>setStatus(t().noMcp));
+  claude.use('sample').then(s=>{sample=s;if(!s&&!chatLog.length)$('msgs').innerHTML=`<div class="m a">${esc(t().noai)}</div>`}).catch(()=>{});
+}else{document.documentElement.classList.add('pub');mcp=PUBLIC.mcp;sample=false;texts();load()}
+}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.186.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from "three";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const dpr = () => Math.min(window.devicePixelRatio || 1, 2);
+const loops = [];
+
+function makeRenderer(canvas) {
+  const r = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
+  r.setPixelRatio(dpr());
+  r.setClearColor(0x000000, 0);
+  r.toneMapping = THREE.ACESFilmicToneMapping;
+  r.toneMappingExposure = 1.15;
+  return r;
+}
+/* run a scene only while its canvas is on screen and the tab is visible */
+function runWhenVisible(canvas, renderer, frame) {
+  let onScreen = false;
+  const sync = () => renderer.setAnimationLoop(onScreen && document.visibilityState === "visible" ? frame : null);
+  new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; sync(); }).observe(canvas);
+  document.addEventListener("visibilitychange", sync);
+  loops.push(sync);
+}
+function fit(renderer, camera, canvas) {
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  if (!w || !h) return;
+  renderer.setSize(w, h, false);
+  camera.aspect = w / h;
+  camera.updateProjectionMatrix();
+}
+function lights(scene) {
+  scene.add(new THREE.HemisphereLight(0xb9c8ff, 0x0a0f2a, 1.1));
+  const key = new THREE.DirectionalLight(0xffffff, 3.2); key.position.set(3, 4, 5); scene.add(key);
+  const rim = new THREE.DirectionalLight(0x4d74ff, 4); rim.position.set(-4, 1, -3); scene.add(rim);
+  const fill = new THREE.PointLight(0x2fd08a, 18, 12); fill.position.set(2, -2, 3); scene.add(fill);
+}
+/* soft studio reflections without loading files */
+function envMap(renderer) {
+  const s = new THREE.Scene();
+  const g = new THREE.SphereGeometry(10, 32, 16);
+  const c = document.createElement("canvas"); c.width = 256; c.height = 128;
+  const x = c.getContext("2d"), gr = x.createLinearGradient(0, 0, 0, 128);
+  gr.addColorStop(0, "#c9d6ff"); gr.addColorStop(.45, "#2a3f9a"); gr.addColorStop(1, "#05081a");
+  x.fillStyle = gr; x.fillRect(0, 0, 256, 128);
+  x.fillStyle = "rgba(255,255,255,.9)"; x.fillRect(40, 18, 60, 10); x.fillRect(160, 30, 40, 6);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  s.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, side: THREE.BackSide })));
+  const pm = new THREE.PMREMGenerator(renderer);
+  const env = pm.fromScene(s, 0.02).texture;
+  pm.dispose(); g.dispose(); t.dispose();
+  return env;
+}
+
+/* ---------- 1. 3D coin ---------- */
+function coinFace(sym, up) {
+  const c = document.createElement("canvas"); c.width = c.height = 512;
+  const x = c.getContext("2d"), r = 256;
+  const g = x.createRadialGradient(190, 170, 30, r, r, r);
+  g.addColorStop(0, "#e3e9ff"); g.addColorStop(.35, "#7d98ff"); g.addColorStop(.75, "#2c4bd0"); g.addColorStop(1, "#162a80");
+  x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+  x.strokeStyle = "rgba(255,255,255,.55)"; x.lineWidth = 10; x.beginPath(); x.arc(r, r, 212, 0, 7); x.stroke();
+  x.strokeStyle = "rgba(10,20,70,.35)"; x.lineWidth = 4; x.beginPath(); x.arc(r, r, 196, 0, 7); x.stroke();
+  for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2; x.fillStyle = "rgba(255,255,255,.35)"; x.fillRect(r + Math.cos(a) * 228 - 3, r + Math.sin(a) * 228 - 3, 6, 6); }
+  x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle";
+  x.font = `700 ${sym.length > 3 ? 120 : 150}px "Space Grotesk", Inter, sans-serif`;
+  x.shadowColor = "rgba(5,10,40,.6)"; x.shadowBlur = 18; x.shadowOffsetY = 8;
+  x.fillText(sym, r, r - 10);
+  x.shadowBlur = 0; x.font = '700 54px "Space Grotesk", sans-serif'; x.fillStyle = up ? "#2fd08a" : "#ff5d6c";
+  x.fillText(up ? "▲" : "▼", r, r + 110);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.center.set(.5, .5); t.rotation = Math.PI / 2;
+  return t;
+}
+function initCoin() {
+  const holder = document.querySelector(".scene");
+  if (!holder) return;
+  const canvas = document.createElement("canvas");
+  canvas.id = "coin-gl"; canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText = "width:100%;height:170px;display:block";
+  const renderer = makeRenderer(canvas);
+  holder.replaceChildren(canvas);
+  holder.style.height = "170px";
+  const scene = new THREE.Scene();
+  scene.environment = envMap(renderer);
+  lights(scene);
+  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 50);
+  camera.position.set(0, 0, 6.2);
+
+  const R = 1.25, H = 0.26;
+  const edgeMat = new THREE.MeshPhysicalMaterial({ color: 0x3557e0, metalness: 1, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.15 });
+  // reeded edge: bumped ring via a canvas stripe texture
+  const sc = document.createElement("canvas"); sc.width = 512; sc.height = 8; const sx = sc.getContext("2d");
+  for (let i = 0; i < 128; i++) { sx.fillStyle = i % 2 ? "#202020" : "#ffffff"; sx.fillRect(i * 4, 0, 4, 8); }
+  const stripes = new THREE.CanvasTexture(sc); stripes.wrapS = THREE.RepeatWrapping; stripes.repeat.set(3, 1);
+  edgeMat.bumpMap = stripes; edgeMat.bumpScale = 0.6;
+  let faceTex = coinFace("BTC", true);
+  const faceMat = new THREE.MeshPhysicalMaterial({ map: faceTex, metalness: 0.75, roughness: 0.3, clearcoat: 1, clearcoatRoughness: 0.08 });
+  const coin = new THREE.Mesh(new THREE.CylinderGeometry(R, R, H, 96, 1), [edgeMat, faceMat, faceMat]);
+  coin.rotation.x = Math.PI / 2;
+  const group = new THREE.Group(); group.add(coin); scene.add(group);
+  // glowing ring under the coin
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.025, 12, 128), new THREE.MeshBasicMaterial({ color: 0x4d74ff, transparent: true, opacity: 0.55 }));
+  ring.rotation.x = Math.PI / 2.3; ring.position.y = -0.05; scene.add(ring);
+  const halo = new THREE.Mesh(new THREE.TorusGeometry(1.75, 0.012, 8, 128), new THREE.MeshBasicMaterial({ color: 0x2fd08a, transparent: true, opacity: 0.35 }));
+  halo.rotation.x = Math.PI / 2.1; scene.add(halo);
+
+  let tx = 0, ty = 0;
+  holder.addEventListener("pointermove", (e) => { const b = holder.getBoundingClientRect(); tx = ((e.clientX - b.left) / b.width - .5) * .8; ty = ((e.clientY - b.top) / b.height - .5) * .6; });
+  holder.addEventListener("pointerleave", () => { tx = ty = 0; });
+
+  let lastKey = "";
+  window.addEventListener("cr:render", (e) => {
+    const s = e.detail; if (!s) return;
+    const key = s.sym + (s.d1 >= 0);
+    if (key === lastKey) return; lastKey = key;
+    const old = faceTex; faceTex = coinFace(s.sym, !(s.d1 < 0)); faceMat.map = faceTex; faceMat.needsUpdate = true; old.dispose();
+    edgeMat.color.set(s.d1 < 0 ? 0x3a4fc8 : 0x3557e0);
+  });
+
+  const timer = new THREE.Timer(); timer.connect(document);
+  const frame = () => {
+    timer.update(); const t = timer.getElapsed(), dt = timer.getDelta();
+    if (!reduce.matches) {
+      group.rotation.y = Math.sin(t * 0.7) * 0.75 + tx * .6;
+      group.position.y = Math.sin(t * 1.4) * 0.07;
+      ring.rotation.z += dt * 0.4; halo.rotation.z -= dt * 0.25;
+    }
+    group.rotation.x += ((-ty) - group.rotation.x) * 0.08;
+    group.rotation.z += ((-tx * .3) - group.rotation.z) * 0.08;
+    if (reduce.matches) group.rotation.y = tx * .6;
+    renderer.render(scene, camera);
+  };
+  const ro = new ResizeObserver(() => { fit(renderer, camera, canvas); if (reduce.matches) frame(); }); ro.observe(canvas);
+  runWhenVisible(canvas, renderer, frame);
+}
+
+/* ---------- 2. background particle field ---------- */
+function initBackground() {
+  const canvas = document.createElement("canvas");
+  canvas.id = "bg-gl"; canvas.setAttribute("aria-hidden", "true");
+  canvas.style.cssText = "position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;pointer-events:none;opacity:.85";
+  document.body.prepend(canvas);
+  const renderer = makeRenderer(canvas);
+  renderer.setPixelRatio(Math.min(dpr(), 1.5));
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060a1c, 0.045);
+  const camera = new THREE.PerspectiveCamera(60, 1, 0.1, 100);
+  camera.position.set(0, 0, 12);
+  const N = innerWidth < 700 ? 700 : 1600;
+  const pos = new Float32Array(N * 3), col = new Float32Array(N * 3);
+  const a = new THREE.Color(0x4d74ff), b = new THREE.Color(0x2fd08a), w = new THREE.Color(0xc3d1ff);
+  for (let i = 0; i < N; i++) {
+    pos[i * 3] = (Math.random() - .5) * 40; pos[i * 3 + 1] = (Math.random() - .5) * 26; pos[i * 3 + 2] = (Math.random() - .5) * 30;
+    const c = Math.random() < .12 ? b : Math.random() < .3 ? w : a; col.set([c.r, c.g, c.b], i * 3);
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  const dot = document.createElement("canvas"); dot.width = dot.height = 64; const dx = dot.getContext("2d");
+  const rg = dx.createRadialGradient(32, 32, 0, 32, 32, 32); rg.addColorStop(0, "rgba(255,255,255,1)"); rg.addColorStop(.3, "rgba(255,255,255,.6)"); rg.addColorStop(1, "rgba(255,255,255,0)");
+  dx.fillStyle = rg; dx.fillRect(0, 0, 64, 64);
+  const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: 0.16, map: new THREE.CanvasTexture(dot), vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  scene.add(pts);
+  // a slowly drifting wireframe "price grid" floor for depth
+  const grid = new THREE.GridHelper(60, 40, 0x1d2c6e, 0x14204f);
+  grid.position.y = -6; grid.material.transparent = true; grid.material.opacity = .5; scene.add(grid);
+
+  let mx = 0, my = 0;
+  addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; }, { passive: true });
+  const timer = new THREE.Timer(); timer.connect(document);
+  const frame = () => {
+    timer.update(); const dt = timer.getDelta();
+    if (!reduce.matches) { pts.rotation.y += dt * 0.02; pts.rotation.x += dt * 0.006; grid.position.z = (grid.position.z + dt * .8) % 1.5; }
+    const sy = scrollY / Math.max(1, document.body.scrollHeight - innerHeight);
+    camera.position.x += (mx * 2 - camera.position.x) * .03;
+    camera.position.y += (-my * 1.4 - sy * 3 - camera.position.y) * .03;
+    camera.lookAt(0, -sy * 2, 0);
+    renderer.render(scene, camera);
+  };
+  const resize = () => fit(renderer, camera, canvas);
+  addEventListener("resize", resize); resize();
+  let vis = document.visibilityState === "visible";
+  const sync = () => { vis = document.visibilityState === "visible"; renderer.setAnimationLoop(vis ? frame : null); };
+  document.addEventListener("visibilitychange", sync); sync();
+}
+
+/* ---------- 3. 3D score towers (technical / fundamental / market / total) ---------- */
+function initTowers() {
+  const host = document.getElementById("towers");
+  if (!host) return;
+  const canvas = document.createElement("canvas");
+  canvas.style.cssText = "width:100%;height:100%;display:block";
+  canvas.setAttribute("aria-hidden", "true");
+  host.prepend(canvas);
+  const renderer = makeRenderer(canvas);
+  const scene = new THREE.Scene();
+  scene.environment = envMap(renderer);
+  lights(scene);
+  const camera = new THREE.PerspectiveCamera(34, 1, 0.1, 60);
+  camera.position.set(3.4, 2.8, 6.4); camera.lookAt(0, 1, 0);
+  const base = new THREE.Mesh(new RoundedBoxGeometry(6.4, .22, 2.2, 4, .08), new THREE.MeshPhysicalMaterial({ color: 0x0f1a45, metalness: .6, roughness: .35, clearcoat: .6 }));
+  base.position.y = -.11; scene.add(base);
+  const zero = new THREE.Mesh(new THREE.BoxGeometry(6.2, .01, 2), new THREE.MeshBasicMaterial({ color: 0x98a2c8, transparent: true, opacity: .12, depthWrite: false }));
+  zero.position.y = 1.35; scene.add(zero);
+  const xs = [-2.25, -.75, .75, 2.25], bars = xs.map((x) => {
+    const m = new THREE.MeshPhysicalMaterial({ color: 0xf5b942, metalness: .35, roughness: .25, clearcoat: 1, clearcoatRoughness: .1, emissive: 0x000000, emissiveIntensity: .12 });
+    const mesh = new THREE.Mesh(new RoundedBoxGeometry(.9, 1, .9, 4, .1), m);
+    mesh.position.set(x, .5, 0); scene.add(mesh);
+    return { mesh, m, h: .05, target: .05 };
+  });
+  window.addEventListener("cr:render", (e) => {
+    const s = e.detail; if (!s) return;
+    const vals = [s.A.score, s.fund ? s.fund.score : 0, s.mkt.score, s.total];
+    vals.forEach((v, i) => {
+      const b = bars[i]; b.target = .15 + (v + 100) / 200 * 2.4;
+      const c = v >= 10 ? 0x2fd08a : v <= -10 ? 0xff5d6c : 0xf5b942; b.m.color.set(c); b.m.emissive.set(c);
+    });
+    const labels = host.querySelectorAll(".tw span b");
+    vals.forEach((v, i) => { if (labels[i]) { labels[i].textContent = (v > 0 ? "+" : "") + v; labels[i].className = v >= 10 ? "up" : v <= -10 ? "dn" : "mid"; } });
+    if (reduce.matches) bars.forEach((b) => { b.h = b.target; b.mesh.scale.y = b.h; b.mesh.position.y = b.h / 2; });
+    renderer.render(scene, camera);
+  });
+  let ang = 0;
+  const timer = new THREE.Timer(); timer.connect(document);
+  const frame = () => {
+    timer.update(); const dt = timer.getDelta();
+    bars.forEach((b) => { b.h += (b.target - b.h) * Math.min(1, dt * 4); b.mesh.scale.y = b.h; b.mesh.position.y = b.h / 2; });
+    if (!reduce.matches) { ang += dt * .15; camera.position.x = Math.sin(ang) * 2 + 2.6; camera.lookAt(0, 1, 0); }
+    renderer.render(scene, camera);
+  };
+  const ro = new ResizeObserver(() => { fit(renderer, camera, canvas); renderer.render(scene, camera); }); ro.observe(canvas);
+  runWhenVisible(canvas, renderer, frame);
+}
+
+try {
+  const probe = document.createElement("canvas");
+  if (probe.getContext("webgl2") || probe.getContext("webgl")) {
+    initBackground();
+    initCoin();
+    initTowers();
+    document.documentElement.classList.add("gl3d");
+    if (window.__S) window.dispatchEvent(new CustomEvent("cr:render", { detail: window.__S }));
+  }
+} catch (err) {
+  console.warn("3D disabled:", err);
+}
+
+</script>
+</body>
+</html>
